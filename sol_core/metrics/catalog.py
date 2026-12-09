@@ -14,6 +14,7 @@ from sol_core.metrics.registry import MetricContext, MetricDef, MetricRegistry, 
 
 HOURS = {"m5": 1 / 12, "h1": 1.0, "h6": 6.0, "h24": 24.0}
 WINDOW_PARAM = ParamSpec("window", "window", "h24", choices=WINDOWS)
+CONFIRMED_EXTRAS: tuple[str, ...] = ("holders_count", "top10_holders_pct", "gt_score")  # spike H3
 EXTRA_UNAVAILABLE = "not available on current CoinGecko plan (spike H1/H3)"
 _PCT_CACHE: dict[tuple, np.ndarray] = {}
 
