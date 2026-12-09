@@ -32,7 +32,7 @@ HYBRID = {
     "filters": {"op": "AND", "items": [
         {"metric": "liquidity_usd", "op": "gte", "value": 100000},
         {"metric": "rsi", "op": "lt", "value": 50, "params": {"tf": "1h"}, "required": False}]},
-    "patterns": [{"source": "library", "library_id": "accumulation_range", "timeframe": "15m", "min_similarity": 0.5}],
+    "patterns": [{"source": "library", "library_id": "steady_uptrend", "timeframe": "15m"}],
     "limit": 20,
 }
 
