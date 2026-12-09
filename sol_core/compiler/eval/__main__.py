@@ -13,6 +13,8 @@ from pathlib import Path
 from sol_core.compiler.compiler import QueryCompiler
 from sol_core.compiler.eval.normalize import normalize
 from sol_core.compiler.llm import llm_from_env
+from sol_core.config import load_dotenv
+from sol_core.errors import LLMUnavailable
 from sol_core.dsl.models import Query
 from sol_core.metrics.catalog import CONFIRMED_EXTRAS, default_registry
 from sol_core.patterns.library import default_library
@@ -36,9 +38,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
+    load_dotenv(Path(__file__).resolve().parents[3] / ".env")
+    load_dotenv()
     client = llm_from_env()
     if client is None:
-        raise SystemExit("LLM_API_KEY is not set")
+        raise SystemExit("LLM_API_KEY is not set (checked environment and .env in the repo root)")
     reg, lib = default_registry(CONFIRMED_EXTRAS), default_library()
     comp = QueryCompiler(reg, lib, client)
     cases = [json.loads(x) for x in CASES.read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -49,9 +53,14 @@ def main() -> None:
         try:
             r = comp.compile(case["text"])
             good = score_case(case, r, reg)
+        except LLMUnavailable as e:
+            if ok == 0 and not fails:
+                raise SystemExit(f"LLM call failed on the first case — check LLM_BASE_URL / LLM_MODEL / key: {e}") from None
+            good, r = False, None
+            fails.append((case["text"], f"llm error: {e}"))
         except Exception as e:  # noqa: BLE001 - report and continue
             good, r = False, None
-            fails.append((case["text"], f"exception {type(e).__name__}"))
+            fails.append((case["text"], f"exception {type(e).__name__}: {e}"))
         ok += good
         if not good and r is not None:
             fails.append((case["text"], r.query.model_dump_json(exclude_defaults=True) if r.query else f"errors={r.errors}"))

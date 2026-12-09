@@ -2,9 +2,12 @@
 Credits: UNIVERSE_SIZE/20 megafilter pages + 3 OHLCV + 1 token info."""
 
 import time
+from pathlib import Path
 
+from sol_core.config import load_dotenv
 from sol_core.data.coingecko import provider_from_env
 
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 p = provider_from_env()
 t0 = time.perf_counter()
 u = p.refresh_universe()

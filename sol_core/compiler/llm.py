@@ -33,7 +33,7 @@ class OpenAICompatClient:
                 response_format={"type": "json_schema", "json_schema": {"name": "compiler_output", "schema": json_schema, "strict": False}},
             )
         except (openai.APIError, httpx.HTTPError) as e:
-            raise LLMUnavailable(f"{type(e).__name__}") from None
+            raise LLMUnavailable(f"{type(e).__name__}: {str(getattr(e, 'message', e))[:300]}") from None
         content = r.choices[0].message.content if r.choices else None
         if not content:
             raise LLMUnavailable("empty completion")
