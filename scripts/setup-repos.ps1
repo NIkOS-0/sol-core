@@ -27,8 +27,17 @@ foreach ($r in $repos) {
     if (-not (Test-Path $r.Path)) { throw "Folder not found: $($r.Path)" }
     Push-Location $r.Path
     try {
+        $imported = $false
         if (-not (Test-Path ".git")) {
             Invoke-Git init -b main
+            $bundle = Join-Path $r.Path "sol-core.bundle"
+            if (Test-Path $bundle) {
+                # Import the prepared history (commits + tags) without touching the working tree.
+                Invoke-Git fetch $bundle "refs/heads/main:refs/remotes/bundle/main" "refs/tags/*:refs/tags/*"
+                Invoke-Git reset --mixed refs/remotes/bundle/main
+                $imported = $true
+                Write-Host "Imported history from sol-core.bundle" -ForegroundColor Green
+            }
         }
 
         $remotes = @(git remote)
@@ -52,7 +61,8 @@ foreach ($r in $repos) {
 
         git diff --cached --quiet
         if ($LASTEXITCODE -ne 0) {
-            Invoke-Git commit -m "chore: initial project scaffold (README, AGENTS guide, spec, gitignore, license)" `
+            $msg = if ($imported) { "chore: add locally recorded fixtures and labels" } else { "chore: initial project scaffold (README, AGENTS guide, spec, gitignore, license)" }
+            Invoke-Git commit -m $msg `
                 -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" `
                 -m "Claude-Session: https://claude.ai/code/session_01Y7JdcLJbwLomeNzrFxHLhw"
         } else {
@@ -60,6 +70,7 @@ foreach ($r in $repos) {
         }
 
         Invoke-Git push -u origin main
+        if (@(git tag).Count -gt 0) { Invoke-Git push origin --tags }
         Write-Host "Tracked files:" -ForegroundColor Green
         git ls-files
     }
