@@ -41,6 +41,8 @@ class PatternTemplateOut(BaseModel):
     default_series: str
     default_timeframe: str
     tags: list[str]
+    status: str = "stable"
+    review: str | None = None
 
 
 class PoolDetail(BaseModel):

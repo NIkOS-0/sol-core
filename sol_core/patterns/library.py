@@ -22,6 +22,8 @@ class PatternTemplate:
     default_timeframe: Timeframe
     tags: tuple[str, ...]
     default_min_similarity: float = 0.8
+    status: Literal["stable", "beta"] = "stable"
+    review: str | None = None  # human review on recorded data, accepted-and-real / accepted (before C7 tuning)
 
 
 def _shape(keys: list[tuple[float, float]], smooth: int = 3) -> tuple[float, ...]:
@@ -71,7 +73,16 @@ _TEMPLATES = [
 # Regenerate with scripts/calibrate_patterns.py (seed 11, 500 walks, sigma 0.02, 64 bars).
 CALIBRATED: dict[str, float] = {"steady_uptrend": 0.87}
 
-_TEMPLATES = [replace(t, default_min_similarity=CALIBRATED.get(t.id, 0.8)) for t in _TEMPLATES]
+# Human review of every window the engine accepted on recorded fixtures (fixtures/labels/pattern_review.json).
+# Templates below ~60% precision before tuning, or with too few positives to tune, are "beta": still searchable,
+# but flagged in results and not suggested by the compiler by default.
+REVIEW: dict[str, str] = {"volume_spike": "7/8", "steady_uptrend": "5/6", "pump_and_dump": "4/5",
+                          "breakout_after_consolidation": "5/8", "v_recovery": "3/5", "rounded_top": "4/7",
+                          "cup_and_handle": "2/5", "bull_flag": "2/8", "double_bottom": "1/5", "accumulation_range": "1/8"}
+BETA = {"double_bottom", "accumulation_range", "bull_flag", "cup_and_handle"}
+
+_TEMPLATES = [replace(t, default_min_similarity=CALIBRATED.get(t.id, 0.8), status="beta" if t.id in BETA else "stable",
+                      review=REVIEW.get(t.id)) for t in _TEMPLATES]
 
 
 class PatternLibrary:

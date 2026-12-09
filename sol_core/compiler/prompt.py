@@ -42,7 +42,9 @@ Rules:
 10. Series operators (crosses_above, crosses_below, increasing, decreasing) only on metrics marked SERIES.
     Operator params: within_bars (crosses, default 3), bars (increasing/decreasing, default 12) go into "params".
 11. Ranking: by "final_score" for scored searches, by a metric id when the user asks for top N by something.
-12. Output strictly JSON matching the schema: {"query": {...} | null, "assumptions": [...], "unresolved": [...]}.
+12. Patterns marked BETA have low precision on real data. Use one only if the user explicitly names that figure, and then
+    add an assumption: "<figure> is a beta pattern (human review precision <review>) — treat matches as candidates".
+13. Output strictly JSON matching the schema: {"query": {...} | null, "assumptions": [...], "unresolved": [...]}.
 """
 
 
@@ -61,6 +63,8 @@ def _metric_line(m: dict) -> str:
 
 def build_system_prompt(registry: MetricRegistry, library: PatternLibrary) -> str:
     metrics = "\n".join(_metric_line(m) for m in registry.to_catalog())
-    patterns = "\n".join(f"- {t.id}: {t.description} (default {t.default_series}, {t.default_timeframe})" for t in library.list())
+    patterns = "\n".join(
+        f"- {t.id}" + (f" [BETA, review {t.review}]" if t.status == "beta" else "")
+        + f": {t.description} (default {t.default_series}, {t.default_timeframe})" for t in library.list())
     shots = "\n\n".join(f"User: {e['text']}\nOutput: {json.dumps(e['output'], ensure_ascii=False)}" for e in EXAMPLES)
     return f"{RULES}\nMETRICS:\n{metrics}\n\nPATTERNS:\n{patterns}\n\nEXAMPLES:\n{shots}\n"

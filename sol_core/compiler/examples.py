@@ -27,7 +27,8 @@ EXAMPLES: list[dict] = [
         "output": {"query": {"mode": "pattern", "patterns": [
             {"source": "library", "library_id": "double_bottom", "timeframe": "15m", "min_similarity": 0.8}],
             "ranking": {"by": "pattern_similarity", "order": "desc"}},
-            "assumptions": ["minimum similarity 0.8"], "unresolved": []},
+            "assumptions": ["double_bottom is a beta pattern (human review precision 1/5) — treat matches as candidates"],
+            "unresolved": []},
     },
     {
         "kind": "hybrid",

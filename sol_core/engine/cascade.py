@@ -160,6 +160,10 @@ class SearchExecutor:
         if query.patterns:
             from sol_core.engine.patterns import run_pattern_stages
 
+            for p in query.patterns:
+                if p.source == "library" and self.patterns is not None and p.library_id in self.patterns.ids() \
+                        and self.patterns.get(p.library_id).status == "beta":
+                    warnings.append(f"beta_pattern:{p.library_id}")
             cands, pre_n, extra_not_eval, pat_warn = run_pattern_stages(self, query, cands, excl)
             not_eval += extra_not_eval
             warnings.extend(w for w in pat_warn if w not in warnings)

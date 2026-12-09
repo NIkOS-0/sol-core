@@ -75,7 +75,9 @@
    "reversal",
    "bullish",
    "classic"
-  ]
+  ],
+  "status": "stable",
+  "review": null
  },
  {
   "id": "cup_and_handle",
@@ -153,7 +155,9 @@
    "continuation",
    "bullish",
    "classic"
-  ]
+  ],
+  "status": "stable",
+  "review": null
  },
  {
   "id": "bull_flag",
@@ -231,7 +235,9 @@
    "continuation",
    "bullish",
    "classic"
-  ]
+  ],
+  "status": "stable",
+  "review": null
  },
  {
   "id": "accumulation_range",
@@ -308,7 +314,9 @@
   "tags": [
    "behavioral",
    "base"
-  ]
+  ],
+  "status": "stable",
+  "review": null
  },
  {
   "id": "breakout_after_consolidation",
@@ -386,7 +394,9 @@
    "behavioral",
    "bullish",
    "breakout"
-  ]
+  ],
+  "status": "stable",
+  "review": null
  },
  {
   "id": "v_recovery",
@@ -463,7 +473,9 @@
   "tags": [
    "reversal",
    "bullish"
-  ]
+  ],
+  "status": "stable",
+  "review": null
  },
  {
   "id": "pump_and_dump",
@@ -541,7 +553,9 @@
    "behavioral",
    "bearish",
    "risk"
-  ]
+  ],
+  "status": "stable",
+  "review": null
  },
  {
   "id": "steady_uptrend",
@@ -618,7 +632,9 @@
   "tags": [
    "trend",
    "bullish"
-  ]
+  ],
+  "status": "stable",
+  "review": null
  },
  {
   "id": "rounded_top",
@@ -696,7 +712,9 @@
    "reversal",
    "bearish",
    "distribution"
-  ]
+  ],
+  "status": "stable",
+  "review": null
  },
  {
   "id": "volume_spike",
@@ -773,6 +791,8 @@
   "tags": [
    "statistical",
    "volume"
-  ]
+  ],
+  "status": "stable",
+  "review": null
  }
 ]

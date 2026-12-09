@@ -156,3 +156,29 @@ planted = noise 0.4%/bar, time-warp ±20%, 48–80 bars):
 On the recorded fixtures the engine now accepts only a handful of windows per template (≈0.1–2% of windows).
 **Pending human check:** precision by eye on `tools/pattern_review.html` (every accepted window with its structural numbers).
 First visual pass by the core lane: double-bottom hits are mostly plausible W/U shapes; cup-and-handle hits are weak.
+
+## H6c — human review of accepted windows and tuning (C7), 2026-12-09
+
+Review of all 65 windows the engine accepted on recorded 15m fixtures (`fixtures/labels/pattern_review.json`,
+"is this really the figure?"): **34/65 = 52% overall**.
+
+| Template | Review (real/accepted) | After C7 tuning (in-sample) | Status |
+|---|---|---|---|
+| volume_spike | 7/8 | 7/8 | stable |
+| steady_uptrend | 5/6 | 5/6 | stable |
+| pump_and_dump | 4/5 | 4/5 | stable |
+| breakout_after_consolidation | 5/8 | 5/5 | stable (base range ≤ 5.5%, breakout ≥ 10%) |
+| v_recovery | 3/5 | 3/3 | stable (bottom at 35–65% of window, drop ≥ 15%) |
+| rounded_top | 4/7 | 4/5 | stable (peak at 30–55%) |
+| cup_and_handle | 2/5 | — | **beta** (rounded bottom ≥ 0.45, bottom ≤ 60%) |
+| bull_flag | 2/8 | — | **beta** (pole ≥ 20%) |
+| double_bottom | 1/5 | — | **beta** (one positive — nothing to tune on) |
+| accumulation_range | 1/8 | — | **beta** (checks do not separate real from not) |
+
+- The "after tuning" column is **in-sample** (the same windows were used to pick thresholds) — it is not an unbiased
+  precision estimate. Out-of-sample check: record fresh fixtures on another day and repeat `tools/pattern_review.html`.
+- Beta templates stay searchable but every result carries the warning `beta_pattern:<id>`, `/patterns` exposes
+  `status`/`review`, and the compiler only uses them when the user names the figure, adding an explicit caveat.
+- Synthetic acceptance after tuning (pooled): recall ≥ 0.83, FPR on random walks ≤ 0.033 for every template.
+- **Demo guidance:** chart-figure search is credible for volume spikes, steady uptrends, pump-and-dumps, breakouts after
+  consolidation, V-recoveries and rounded tops; lead with behavioral/analytics queries.

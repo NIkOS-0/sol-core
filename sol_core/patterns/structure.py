@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-METHODOLOGY_VERSION = "1"
+METHODOLOGY_VERSION = "2"  # v2: thresholds tightened from the human review of 65 real windows (C7)
 MIN_BARS = 16
 
 
@@ -94,9 +94,9 @@ def _v_recovery(x: np.ndarray) -> list[StructureCheck]:
     top = float(x[: m + 1].max())
     near = float(np.mean(x <= x[m] * 1.02))
     return [
-        _c("bottom_position_min", m / n, ">=", 0.25),
-        _c("bottom_position_max", m / n, "<=", 0.75),
-        _c("drop", 1 - x[m] / top, ">=", 0.12),
+        _c("bottom_position_min", m / n, ">=", 0.35),
+        _c("bottom_position_max", m / n, "<=", 0.65),
+        _c("drop", 1 - x[m] / top, ">=", 0.15),
         _c("recovery_of_drop", (x[-1] - x[m]) / (top - x[m]) if top > x[m] else 0.0, ">=", 0.8),
         _c("sharp_bottom", near, "<=", 0.2),
         _c("legs_directional", _leg_quality(x, m), ">=", 0.65),
@@ -111,7 +111,7 @@ def _bull_flag(x: np.ndarray) -> list[StructureCheck]:
     flag = x[t:]
     flag_slope = float(np.polyfit(np.arange(len(flag), dtype=float), flag, 1)[0]) if len(flag) > 2 else 0.0
     return [
-        _c("pole_rise", x[t] / pole_base - 1, ">=", 0.15),
+        _c("pole_rise", x[t] / pole_base - 1, ">=", 0.2),
         _c("pole_bars_share", (t - int(np.argmin(x[: t + 1]))) / n, "<=", 0.45),
         _c("flag_drift", flag_slope / x[t] * n, "<=", 0.02),
         _c("flag_length", (n - t) / n, ">=", 0.25),
@@ -135,12 +135,12 @@ def _cup_and_handle(x: np.ndarray) -> list[StructureCheck]:
     depth = rim - bottom
     broad = float(np.mean(mid <= bottom + 0.25 * depth)) if depth > 0 else 0.0
     return [
-        _c("rounded_bottom", broad, ">=", 0.25),
+        _c("rounded_bottom", broad, ">=", 0.45),
         _c("handle_after_rim", float(handle_low_idx > rim_idx), ">=", 1.0),
         _c("rims_equal", abs(left - right) / left, "<=", 0.08),
         _c("cup_depth", 1 - bottom / rim, ">=", 0.1),
         _c("bottom_centered_min", bpos, ">=", 0.3),
-        _c("bottom_centered_max", bpos, "<=", 0.7),
+        _c("bottom_centered_max", bpos, "<=", 0.6),
         _c("handle_dip", 1 - handle.min() / right, ">=", 0.01),
         _c("handle_shallow", (right - handle.min()) / (right - bottom) if right > bottom else 1.0, "<=", 0.5),
         _c("near_rim", x[-1] / right, ">=", 0.95),
@@ -150,8 +150,8 @@ def _cup_and_handle(x: np.ndarray) -> list[StructureCheck]:
 def _breakout(x: np.ndarray) -> list[StructureCheck]:
     base = _seg(x, 0, 0.75)
     return [
-        _c("base_range", (base.max() - base.min()) / base.mean(), "<=", 0.12),
-        _c("breakout", x[-1] / base.max() - 1, ">=", 0.05),
+        _c("base_range", (base.max() - base.min()) / base.mean(), "<=", 0.055),
+        _c("breakout", x[-1] / base.max() - 1, ">=", 0.10),
     ]
 
 
@@ -165,7 +165,7 @@ def _rounded_top(x: np.ndarray) -> list[StructureCheck]:
     return [
         _c("dome_fit_r2", r2 if coef[0] < 0 else 0.0, ">=", 0.8),
         _c("peak_position_min", p / n, ">=", 0.3),
-        _c("peak_position_max", p / n, "<=", 0.7),
+        _c("peak_position_max", p / n, "<=", 0.55),
         _c("rise", x[p] / x[0] - 1, ">=", 0.08),
         _c("fall", 1 - x[-1] / x[p], ">=", 0.08),
     ]

@@ -46,7 +46,8 @@ def build_core_router(deps: CoreDeps) -> APIRouter:
     @r.get("/patterns", response_model=list[PatternTemplateOut])
     def patterns() -> list[PatternTemplateOut]:
         return [PatternTemplateOut(id=t.id, name=t.name, description=t.description, points=list(t.points),
-                                   default_series=t.default_series, default_timeframe=t.default_timeframe, tags=list(t.tags))
+                                   default_series=t.default_series, default_timeframe=t.default_timeframe, tags=list(t.tags),
+                                   status=t.status, review=t.review)
                 for t in deps.library.list()]
 
     @r.get("/pools/{address}", response_model=PoolDetail)

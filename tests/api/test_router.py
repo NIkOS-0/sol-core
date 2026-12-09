@@ -93,3 +93,8 @@ def test_pool_detail_with_ohlcv(client):
 
 def test_pool_404(client):
     assert client.get("/api/v1/pools/NOPE").status_code == 404
+
+
+def test_patterns_expose_status(client):
+    pats = {p["id"]: p for p in client.get("/api/v1/patterns").json()}
+    assert pats["double_bottom"]["status"] == "beta" and pats["volume_spike"]["review"] == "7/8"
