@@ -116,9 +116,17 @@ Hypotheses are defined in `docs/superpowers/specs/2026-12-09-solanascope-design.
 
 - **H5 PASSED:** 39/40 = 98% with `deepseek/deepseek-v4.1-flash-1017` via OpenRouter. The single miss was a pattern
   object without `library_id`; the retry loop handles this class of error in production (the eval counts first-pass+retry).
-- **H6 PASSED:** overall AUC 0.938 ≥ 0.8. **DTW stays the default.** Euclidean/Pearson score slightly higher here, but
-  candidate windows were pre-selected by Pearson similarity, which favours Pearson/Euclidean; DTW is kept for time-warp
-  tolerance (spec §6.1).
-- **Known weakness:** `double_bottom` AUC 0.64 on only 3 positives — not conclusive. Action for later: more labels and a
-  revisit of the template shape (second low and breakout proportions). Not a blocker.
+- **H6 PARTIAL — discrimination yes, precision no.** AUC 0.938 is inflated by the design: negatives were random
+  low-similarity windows (DTW 0.04–0.48), so separating them was easy. What matters for users is whether results above the
+  threshold look like the named figure. Among the high-similarity windows (≈0.77–0.98) the labeler said "yes" to:
+  steady_uptrend 8/8, v_recovery 7/8, pump_and_dump 4/7, double_bottom 2/7 — and reported that **none** of the windows was a
+  clean, textbook figure (only a few pumps and uptrends were obvious).
+  DTW similarity of windows labeled YES vs NO (top candidates):
+  - steady_uptrend YES 0.88–0.98, NO ≤ 0.28
+  - v_recovery YES 0.78–0.91, NO 0.83 (one) and ≤ 0.45
+  - pump_and_dump YES 0.81–0.83, NO 0.76–0.81 (overlap)
+  - double_bottom YES 0.51–0.78, NO 0.77–0.83 (inverted: the highest-scored windows were NOT double bottoms)
+- **Conclusion:** shape similarity alone is reliable for simple shapes (trend, V) and **not** for multi-leg figures
+  (double bottom, cup & handle, pump & dump, flags). DTW with band 0.1 at threshold 0.8 is too permissive for them.
+  Follow-up work is tracked as "H6b" (structural validators + calibrated thresholds + synthetic recall test).
 - Release `sol-core v0.1.0`.
