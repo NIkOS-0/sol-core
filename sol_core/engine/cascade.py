@@ -133,7 +133,13 @@ class SearchExecutor:
                                   -(c.snap.liquidity_usd or 0)))
         stage("soft_snapshot_prerank", len(cands))
 
-        needs_expensive = bool(exp_items or query.patterns)
+        rank_cost = "free"
+        if query.ranking.by not in SCORE_KEYS:
+            try:
+                rank_cost = self.registry.get(query.ranking.by).cost
+            except UnknownMetric:
+                rank_cost = "free"
+        needs_expensive = bool(exp_items or query.patterns or rank_cost != "free")
         if needs_expensive and len(cands) > self.ohlcv_fetch_cap:
             not_eval += len(cands) - self.ohlcv_fetch_cap
             cands = cands[: self.ohlcv_fetch_cap]

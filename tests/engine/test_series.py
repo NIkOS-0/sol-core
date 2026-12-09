@@ -115,3 +115,12 @@ def test_budget_exhausted_partial_result():
     q = Query.model_validate({"mode": "analytics", "filters": {"op": "AND", "items": [{"metric": "rsi", "op": "lt", "value": 101, "params": {"tf": "1h"}}]}})
     r = SearchExecutor(default_registry(), prov).execute(q)
     assert "budget_exhausted" in r.warnings and r.not_evaluated_budget == 3 and len(r.matches) == 3
+
+
+def test_ranking_by_ohlcv_metric_respects_cap():
+    pools = tuple(make_pool(f"P{i}", f"M{i}") for i in range(10))
+    prov = SeriesProvider(np.linspace(1, 2, 100), Universe("solana", NOW, pools, "t"))
+    q = Query.model_validate({"mode": "analytics", "filters": {"op": "AND", "items": [{"metric": "liquidity_usd", "op": "gte", "value": 0}]},
+                              "ranking": {"by": "rsi", "params": {"tf": "1h"}}})
+    r = SearchExecutor(default_registry(), prov, ohlcv_fetch_cap=4).execute(q)
+    assert prov.n <= 4 and len(r.matches) == 4 and r.not_evaluated_budget == 6
