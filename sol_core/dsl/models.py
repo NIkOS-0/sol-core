@@ -87,6 +87,7 @@ class PatternSpec(_Strict):
     series: Literal["price", "volume"] = "price"
     timeframe: Timeframe = "15m"
     window_bars: int = Field(64, ge=16, le=256)
+    time_flex: float = Field(0.3, ge=0, le=0.75)
     algorithm: Literal["dtw", "euclidean", "pearson"] = "dtw"
     band: float = Field(0.1, ge=0, le=0.5)
     min_similarity: float = Field(0.8, ge=0, le=1)

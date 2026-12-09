@@ -21,6 +21,7 @@ class PatternTemplate:
     default_series: Literal["price", "volume"]
     default_timeframe: Timeframe
     tags: tuple[str, ...]
+    default_min_similarity: float = 0.8
 
 
 def _shape(keys: list[tuple[float, float]], smooth: int = 3) -> tuple[float, ...]:

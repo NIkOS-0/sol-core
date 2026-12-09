@@ -41,6 +41,13 @@ class ConditionResult(_Model):
     note: str | None = None
 
 
+class StructureCheckOut(_Model):
+    name: str
+    value: float
+    threshold: str
+    ok: bool
+
+
 class PatternResult(_Model):
     index: int
     similarity: float | None
@@ -54,6 +61,8 @@ class PatternResult(_Model):
     matched_start_ts: int | None
     matched_end_ts: int | None
     note: str | None = None
+    structure: list[StructureCheckOut] = Field(default_factory=list)
+    structure_ok: bool | None = None
 
 
 class Match(_Model):
