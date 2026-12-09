@@ -63,7 +63,7 @@ def _series_status(op: str, s: np.ndarray, value: float | None, op_p: dict) -> t
     s = s[~np.isnan(s)]
     if op in ("crosses_above", "crosses_below"):
         k = op_p["within_bars"]
-        if len(s) < k + 1:
+        if len(s) < 2:
             return "unknown", None, "insufficient_history"
         tail = s[-(k + 1):]
         prev, cur = tail[:-1], tail[1:]

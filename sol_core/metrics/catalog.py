@@ -8,7 +8,8 @@ import numpy as np
 
 from sol_core.data.types import WINDOWS
 from sol_core.errors import InvalidParams
-from sol_core.math.stats import percentile_rank
+from sol_core.math import indicators as ind
+from sol_core.math.stats import max_drawdown_pct, percentile_rank, volatility_pct, zscore_last
 from sol_core.metrics.registry import MetricContext, MetricDef, MetricRegistry, MetricValue, ParamSpec, Unit
 
 HOURS = {"m5": 1 / 12, "h1": 1.0, "h6": 6.0, "h24": 24.0}
@@ -88,10 +89,11 @@ def _token_field(field: str, unit: Unit) -> Callable:
 def default_registry(available_extras: Collection[str] = ()) -> MetricRegistry:
     reg = MetricRegistry()
 
-    def add(id, label, unit, compute, params=(), source="coingecko", cost="free", desc="", validate=None, available=True):
+    def add(id, label, unit, compute, params=(), source="coingecko", cost="free", desc="", validate=None, available=True,
+            series=None):
         reg.register(MetricDef(id=id, label=label, unit=unit, cost=cost, source=source, params=tuple(params),
-                               description=desc or label, compute=compute, validate=validate, available=available,
-                               unavailable_reason=None if available else EXTRA_UNAVAILABLE))
+                               description=desc or label, compute=compute, series=series, validate=validate,
+                               available=available, unavailable_reason=None if available else EXTRA_UNAVAILABLE))
 
     add("price_usd", "Price", "usd", _scalar("price_usd", "usd"))
     add("market_cap_usd", "Market cap", "usd", _scalar("market_cap_usd", "usd"),
@@ -137,4 +139,76 @@ def default_registry(available_extras: Collection[str] = ()) -> MetricRegistry:
                                     ("top10_holders_pct", "Top-10 holders share", "top10_holders_pct", "pct"),
                                     ("gt_score", "GeckoTerminal score", "gt_score", "score")):
         add(mid, label, unit, _token_field(field, unit), cost="token_info", available=mid in available_extras)
+    _register_series(add)
     return reg
+
+
+OHLCV_LIMIT = 300
+TF_PARAM = ParamSpec("tf", "timeframe", "15m", choices=("1m", "5m", "15m", "1h", "4h", "1d"))
+
+
+def _period(default: int) -> ParamSpec:
+    return ParamSpec("period", "int", default, min=2, max=200)
+
+
+def _lookback(default: int) -> ParamSpec:
+    return ParamSpec("lookback", "int", default, min=5, max=290)
+
+
+def _last(arr: np.ndarray | None) -> float | None:
+    if arr is None:
+        return None
+    a = np.asarray(arr, dtype=float)
+    a = a[~np.isnan(a)]
+    return float(a[-1]) if len(a) else None
+
+
+def _series_fn(fn: Callable) -> Callable:
+    def series(ctx: MetricContext, p: dict) -> np.ndarray | None:
+        o = ctx.ohlcv(p["tf"], OHLCV_LIMIT)
+        if o is None or len(o) == 0:
+            return None
+        return np.asarray(fn(o, p), dtype=float)
+    return series
+
+
+def _from_series(series: Callable, unit: Unit) -> Callable:
+    def compute(ctx: MetricContext, p: dict) -> MetricValue:
+        return MetricValue(_last(series(ctx, p)), unit, "computed", ctx.snapshot.as_of)
+    return compute
+
+
+def _scalar_ohlcv(fn: Callable, unit: Unit) -> Callable:
+    def compute(ctx: MetricContext, p: dict) -> MetricValue:
+        o = ctx.ohlcv(p["tf"], OHLCV_LIMIT)
+        return MetricValue(None if o is None or len(o) == 0 else fn(o, p), unit, "computed", ctx.snapshot.as_of)
+    return compute
+
+
+def _register_series(add: Callable) -> None:
+    specs = [
+        ("rsi", "RSI", "index", lambda o, p: ind.rsi(o.close, p["period"]), [_period(14)]),
+        ("ema", "EMA of close", "usd", lambda o, p: ind.ema(o.close, p["period"]), [_period(20)]),
+        ("sma", "SMA of close", "usd", lambda o, p: ind.sma(o.close, p["period"]), [_period(20)]),
+        ("macd_hist", "MACD histogram", "usd", lambda o, p: ind.macd(o.close)[2], []),
+        ("atr_pct", "ATR % of price", "pct", lambda o, p: ind.atr(o.high, o.low, o.close, p["period"]) / o.close * 100, [_period(14)]),
+        ("bb_width", "Bollinger band width %", "pct", lambda o, p: _bb_width(o.close, p["period"]), [_period(20)]),
+        ("roc", "Rate of change", "pct", lambda o, p: ind.roc(o.close, p["period"]), [_period(12)]),
+        ("price_close", "Close price", "usd", lambda o, p: o.close, []),
+        ("volume_bar", "Bar volume", "usd", lambda o, p: o.volume, []),
+    ]
+    for mid, label, unit, fn, params in specs:
+        add(mid, label, unit, _from_series(_series_fn(fn), unit), [TF_PARAM, *params], source="computed", cost="ohlcv",
+            series=_series_fn(fn))
+    add("zscore_volume", "Volume z-score", "index", _scalar_ohlcv(lambda o, p: zscore_last(o.volume, p["lookback"]), "index"),
+        [TF_PARAM, _lookback(48)], source="computed", cost="ohlcv")
+    add("max_drawdown_pct", "Max drawdown", "pct", _scalar_ohlcv(lambda o, p: max_drawdown_pct(o.close[-p["lookback"]:]), "pct"),
+        [TF_PARAM, _lookback(96)], source="computed", cost="ohlcv")
+    add("volatility_pct", "Volatility (std of log returns)", "pct",
+        _scalar_ohlcv(lambda o, p: volatility_pct(o.close, p["lookback"]), "pct"), [TF_PARAM, _lookback(96)], source="computed", cost="ohlcv")
+
+
+def _bb_width(close: np.ndarray, period: int) -> np.ndarray:
+    mid, up, lo = ind.bollinger(close, period)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(mid != 0, (up - lo) / mid * 100, np.nan)
