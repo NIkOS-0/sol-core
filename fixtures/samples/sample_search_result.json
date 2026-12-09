@@ -1174,11 +1174,11 @@
  ],
  "not_evaluated_budget": 0,
  "warnings": [],
- "as_of": "2026-12-09T02:08:50.909336Z",
+ "as_of": "2026-12-09T03:28:24.417437Z",
  "universe_as_of": "2026-12-09T01:41:32.793338Z",
  "data_sources": [
   "coingecko:megafilter"
  ],
  "calls_used": 0,
- "core_version": "0.1.0.dev0"
+ "core_version": "0.1.0"
 }

@@ -1,0 +1,466 @@
+[
+ {
+  "template": "steady_uptrend",
+  "pool": "6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN",
+  "timeframe": "15m",
+  "end_ts": 1796445000,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz",
+  "timeframe": "15m",
+  "end_ts": 1796315400,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "v_recovery",
+  "pool": "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2",
+  "timeframe": "15m",
+  "end_ts": 1796200200,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz",
+  "timeframe": "15m",
+  "end_ts": 1796297400,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "Fsh341BW29hKREf9tuWqKBXxRSXNV3752E7pgH4LPXqU",
+  "timeframe": "15m",
+  "end_ts": 1796247000,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+  "timeframe": "15m",
+  "end_ts": 1795937400,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "double_bottom",
+  "pool": "6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN",
+  "timeframe": "15m",
+  "end_ts": 1796560200,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "Eq9tFRMHQ2y7pu9Cp1J8WfQMtQWxCm6KqG3E8XqHAxUg",
+  "timeframe": "15m",
+  "end_ts": 1796657400,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "v_recovery",
+  "pool": "3ndjN1nJVUKGrJBc1hhVpER6kWTZKHdyDrPyCJyX3CXK",
+  "timeframe": "15m",
+  "end_ts": 1796376600,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
+  "timeframe": "15m",
+  "end_ts": 1796175000,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN",
+  "timeframe": "15m",
+  "end_ts": 1796509800,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "3h9GhSUzozu2eRQ9MCLCeHWYshywm4mqbzPtz2h1zGMF",
+  "timeframe": "15m",
+  "end_ts": 1796571000,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "FJk9sajdc2Q4heRPPu3yLzkmf2ZByZkpiHQLv9e2bn5A",
+  "timeframe": "15m",
+  "end_ts": 1796670900,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "double_bottom",
+  "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+  "timeframe": "15m",
+  "end_ts": 1795995000,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "double_bottom",
+  "pool": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
+  "timeframe": "15m",
+  "end_ts": 1796574600,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
+  "timeframe": "15m",
+  "end_ts": 1796160600,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "v_recovery",
+  "pool": "3ndjN1nJVUKGrJBc1hhVpER6kWTZKHdyDrPyCJyX3CXK",
+  "timeframe": "15m",
+  "end_ts": 1796319000,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "double_bottom",
+  "pool": "Fsh341BW29hKREf9tuWqKBXxRSXNV3752E7pgH4LPXqU",
+  "timeframe": "15m",
+  "end_ts": 1796437800,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "double_bottom",
+  "pool": "3mxDjdZ1gAe5HziC4dj4UnLdXJ5DBcC9jsSYq55mFyKg",
+  "timeframe": "15m",
+  "end_ts": 1796189400,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "v_recovery",
+  "pool": "Eq9tFRMHQ2y7pu9Cp1J8WfQMtQWxCm6KqG3E8XqHAxUg",
+  "timeframe": "15m",
+  "end_ts": 1796394600,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "v_recovery",
+  "pool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+  "timeframe": "15m",
+  "end_ts": 1796203800,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "Q4bbgbn7KZ7jYa5YQ1BGo4UE7LzPF5KyUToJqEihsFq",
+  "timeframe": "15m",
+  "end_ts": 1796772600,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "v_recovery",
+  "pool": "8ewuF2o8ACro7fqWepZ3tKhkbBjndZU4Ldk9scRPw83d",
+  "timeframe": "15m",
+  "end_ts": 1796160600,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "double_bottom",
+  "pool": "Eq9tFRMHQ2y7pu9Cp1J8WfQMtQWxCm6KqG3E8XqHAxUg",
+  "timeframe": "15m",
+  "end_ts": 1796448600,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "3mxDjdZ1gAe5HziC4dj4UnLdXJ5DBcC9jsSYq55mFyKg",
+  "timeframe": "15m",
+  "end_ts": 1796045400,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "v_recovery",
+  "pool": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+  "timeframe": "15m",
+  "end_ts": 1796653800,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "v_recovery",
+  "pool": "6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN",
+  "timeframe": "15m",
+  "end_ts": 1796214600,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "double_bottom",
+  "pool": "3ndjN1nJVUKGrJBc1hhVpER6kWTZKHdyDrPyCJyX3CXK",
+  "timeframe": "15m",
+  "end_ts": 1796092200,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "v_recovery",
+  "pool": "58iQRQbAKgPU2ADzRLS4QJxBS2RsdUTEd567dPpMcLHe",
+  "timeframe": "15m",
+  "end_ts": 1796599800,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+  "timeframe": "15m",
+  "end_ts": 1796459400,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+  "timeframe": "15m",
+  "end_ts": 1796311800,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN",
+  "timeframe": "15m",
+  "end_ts": 1796495400,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
+  "timeframe": "15m",
+  "end_ts": 1796131800,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "v_recovery",
+  "pool": "Eq9tFRMHQ2y7pu9Cp1J8WfQMtQWxCm6KqG3E8XqHAxUg",
+  "timeframe": "15m",
+  "end_ts": 1796178600,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "v_recovery",
+  "pool": "4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
+  "timeframe": "15m",
+  "end_ts": 1796711400,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "v_recovery",
+  "pool": "Fsh341BW29hKREf9tuWqKBXxRSXNV3752E7pgH4LPXqU",
+  "timeframe": "15m",
+  "end_ts": 1796560200,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2",
+  "timeframe": "15m",
+  "end_ts": 1796769000,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz",
+  "timeframe": "15m",
+  "end_ts": 1796268600,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "double_bottom",
+  "pool": "FJk9sajdc2Q4heRPPu3yLzkmf2ZByZkpiHQLv9e2bn5A",
+  "timeframe": "15m",
+  "end_ts": 1796516100,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "double_bottom",
+  "pool": "5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz",
+  "timeframe": "15m",
+  "end_ts": 1796092200,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "3h9GhSUzozu2eRQ9MCLCeHWYshywm4mqbzPtz2h1zGMF",
+  "timeframe": "15m",
+  "end_ts": 1795944600,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "Eq9tFRMHQ2y7pu9Cp1J8WfQMtQWxCm6KqG3E8XqHAxUg",
+  "timeframe": "15m",
+  "end_ts": 1796423400,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "v_recovery",
+  "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+  "timeframe": "15m",
+  "end_ts": 1796545800,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "double_bottom",
+  "pool": "4tgA77vUnDaTADqGJYhJYT1Qf8nnukxFGohoXR3tzPau",
+  "timeframe": "15m",
+  "end_ts": 1796409000,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "58iQRQbAKgPU2ADzRLS4QJxBS2RsdUTEd567dPpMcLHe",
+  "timeframe": "15m",
+  "end_ts": 1796301000,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "3h9GhSUzozu2eRQ9MCLCeHWYshywm4mqbzPtz2h1zGMF",
+  "timeframe": "15m",
+  "end_ts": 1796031000,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+  "timeframe": "15m",
+  "end_ts": 1796639400,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "double_bottom",
+  "pool": "6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN",
+  "timeframe": "15m",
+  "end_ts": 1795973400,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "double_bottom",
+  "pool": "3ndjN1nJVUKGrJBc1hhVpER6kWTZKHdyDrPyCJyX3CXK",
+  "timeframe": "15m",
+  "end_ts": 1796023800,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "FJk9sajdc2Q4heRPPu3yLzkmf2ZByZkpiHQLv9e2bn5A",
+  "timeframe": "15m",
+  "end_ts": 1796156100,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "pump_and_dump",
+  "pool": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+  "timeframe": "15m",
+  "end_ts": 1796664600,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz",
+  "timeframe": "15m",
+  "end_ts": 1796729400,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "v_recovery",
+  "pool": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+  "timeframe": "15m",
+  "end_ts": 1796322600,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "3h9GhSUzozu2eRQ9MCLCeHWYshywm4mqbzPtz2h1zGMF",
+  "timeframe": "15m",
+  "end_ts": 1796247000,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "double_bottom",
+  "pool": "2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C",
+  "timeframe": "15m",
+  "end_ts": 1796319000,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "steady_uptrend",
+  "pool": "Eq9tFRMHQ2y7pu9Cp1J8WfQMtQWxCm6KqG3E8XqHAxUg",
+  "timeframe": "15m",
+  "end_ts": 1796520600,
+  "window_bars": 64,
+  "label": 1
+ },
+ {
+  "template": "double_bottom",
+  "pool": "6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN",
+  "timeframe": "15m",
+  "end_ts": 1796362200,
+  "window_bars": 64,
+  "label": 0
+ },
+ {
+  "template": "v_recovery",
+  "pool": "3ndjN1nJVUKGrJBc1hhVpER6kWTZKHdyDrPyCJyX3CXK",
+  "timeframe": "15m",
+  "end_ts": 1796189400,
+  "window_bars": 64,
+  "label": 0
+ }
+]

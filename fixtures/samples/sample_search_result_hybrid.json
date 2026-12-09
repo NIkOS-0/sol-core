@@ -1038,12 +1038,12 @@
  ],
  "not_evaluated_budget": 17,
  "warnings": [],
- "as_of": "2026-12-09T02:08:50.918903Z",
+ "as_of": "2026-12-09T03:28:24.425550Z",
  "universe_as_of": "2026-12-09T01:41:32.793338Z",
  "data_sources": [
   "coingecko:megafilter",
   "coingecko:ohlcv"
  ],
  "calls_used": 8,
- "core_version": "0.1.0.dev0"
+ "core_version": "0.1.0"
 }

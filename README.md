@@ -2,7 +2,8 @@
 
 **Behavioral search engine core for Solana markets.** Describe what a token should be *doing* — in plain language or a small JSON DSL — and `sol-core` checks every condition with real math on CoinGecko on-chain data, ranks the matches and explains each number.
 
-> Status: 🚧 under active development for the CoinGecko × Superteam **Long Tail** hackathon (Dec 1–15, 2026). Target release: `v0.1.0`.
+> Status: **v0.1.0** — built during the CoinGecko × Superteam **Long Tail** hackathon (Dec 1–15, 2026).
+> Validated on recorded CoinGecko data: NL→DSL compiler 98% exact match on 40 queries (H5); shape similarity AUC 0.94 on 58 blind-labeled windows (H6). Details: [`docs/spikes/results.md`](docs/spikes/results.md).
 
 `sol-core` is the open-source (MIT) engine shared by two separate products:
 

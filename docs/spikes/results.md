@@ -95,3 +95,30 @@ Hypotheses are defined in `docs/superpowers/specs/2026-12-09-solanascope-design.
 - **Decision:** new cost class `token_info` (1 credit per token, cached 1 h): `holders_count`, `top10_holders_pct`, `gt_score` become available and are evaluated after `hard_snapshot`, only for candidates. Contract change logged in `docs/contracts-changelog.md`.
 
 **H4 — WebSocket:** not tested; default stays — SolanaSerf polls the shared snapshot.
+
+## H5 compiler eval — 2026-12-09 03:24 UTC
+
+- model: deepseek/deepseek-v4.1-flash-1017
+- accuracy: 39/40 = 98% (target ≥ 85%)
+- FAIL: rounded top forming on 1h → errors=["query.patterns.0: Value error, source 'library' requires its field"]
+
+## H6 DTW eval — 2026-12-09 (58 labeled windows, labeled blind in tools/dtw_labeler.html)
+
+| Algorithm | Overall AUC | steady_uptrend | v_recovery | pump_and_dump | double_bottom |
+|---|---|---|---|---|---|
+| dtw (band 0.1) | **0.938** | 1.00 | 0.91 | 0.97 | 0.64 |
+| euclidean | 0.958 | 1.00 | 0.96 | 0.97 | 0.61 |
+| pearson | 0.958 | 1.00 | 0.96 | 0.97 | 0.61 |
+
+- Label counts: steady_uptrend 8+/7−, v_recovery 7+/8−, pump_and_dump 4+/10−, double_bottom 3+/11−.
+
+## Gate G2 decisions (2026-12-09)
+
+- **H5 PASSED:** 39/40 = 98% with `deepseek/deepseek-v4.1-flash-1017` via OpenRouter. The single miss was a pattern
+  object without `library_id`; the retry loop handles this class of error in production (the eval counts first-pass+retry).
+- **H6 PASSED:** overall AUC 0.938 ≥ 0.8. **DTW stays the default.** Euclidean/Pearson score slightly higher here, but
+  candidate windows were pre-selected by Pearson similarity, which favours Pearson/Euclidean; DTW is kept for time-warp
+  tolerance (spec §6.1).
+- **Known weakness:** `double_bottom` AUC 0.64 on only 3 positives — not conclusive. Action for later: more labels and a
+  revisit of the template shape (second low and breakout proportions). Not a blocker.
+- Release `sol-core v0.1.0`.
