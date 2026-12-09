@@ -9,3 +9,89 @@ Hypotheses are defined in `docs/superpowers/specs/2026-12-09-solanascope-design.
 - [ ] How are credits counted for WebSocket messages on the Analyst plan?
 - [ ] Record 10 minutes for 3 pools to `fixtures/_raw/ws_sample.jsonl` (not committed).
 - Decision (default: SolanaSerf polls the snapshot, no WebSocket): _TBD_
+
+## H1 megafilter — 2026-12-09 01:40 UTC
+
+- params: networks=solana (none)
+- page sizes: [20, 20, 20]; median latency 0.28s
+- attribute keys: ['address', 'base_token_price_native_currency', 'base_token_price_quote_token', 'base_token_price_usd', 'fdv_usd', 'market_cap_usd', 'name', 'pool_created_at', 'price_change_percentage', 'quote_token_price_base_token', 'quote_token_price_native_currency', 'quote_token_price_usd', 'reserve_in_usd', 'transactions', 'volume_usd']
+- transaction keys: ['h1.buyers', 'h1.buys', 'h1.sellers', 'h1.sells', 'h1.unique_traders', 'h24.buyers', 'h24.buys', 'h24.sellers', 'h24.sells', 'h24.unique_traders', 'h6.buyers', 'h6.buys', 'h6.sellers', 'h6.sells', 'h6.unique_traders', 'm15.buyers', 'm15.buys', 'm15.sellers', 'm15.sells', 'm15.unique_traders', 'm30.buyers', 'm30.buys', 'm30.sellers', 'm30.sells', 'm30.unique_traders', 'm5.buyers', 'm5.buys', 'm5.sellers', 'm5.sells', 'm5.unique_traders']
+- market_cap_usd null share: 28%
+- liquidity null share: 0%
+- buyers h1 present share: 100%
+- extra keys parsed: []
+- credits used so far: 3
+- DECISION: UNIVERSE_PAGES = ceil(UNIVERSE_SIZE / page size); megafilter params for C2 = <fill in>
+
+## H2 OHLCV — 2026-12-09 01:41 UTC
+
+- 5m Q4bbgbn7…: HTTP 200, bars 322, gaps 24, zero-volume bars 0, 0.34s
+- 5m HktfL7iw…: HTTP 200, bars 1000, gaps 0, zero-volume bars 0, 0.89s
+- 5m EP2ib6dY…: HTTP 200, bars 1000, gaps 133, zero-volume bars 0, 0.35s
+- 5m 58iQRQbA…: HTTP 200, bars 1000, gaps 0, zero-volume bars 0, 0.41s
+- 5m Fsh341BW…: HTTP 200, bars 1000, gaps 781, zero-volume bars 0, 0.30s
+- 5m CaysL4cj…: HTTP 200, bars 473, gaps 273, zero-volume bars 0, 0.26s
+- 5m B4Wmjc6P…: HTTP 200, bars 1000, gaps 15, zero-volume bars 0, 0.33s
+- 5m 3brXPWpp…: HTTP 200, bars 69, gaps 0, zero-volume bars 0, 0.24s
+- 5m ENYEHSyd…: HTTP 200, bars 1000, gaps 168, zero-volume bars 0, 0.55s
+- 5m DFPjJ4pK…: HTTP 200, bars 98, gaps 0, zero-volume bars 0, 0.23s
+- 15m Q4bbgbn7…: HTTP 200, bars 121, gaps 8, zero-volume bars 0, 0.27s
+- 15m HktfL7iw…: HTTP 200, bars 1000, gaps 0, zero-volume bars 0, 0.33s
+- 15m EP2ib6dY…: HTTP 200, bars 1000, gaps 36, zero-volume bars 0, 0.38s
+- 15m 58iQRQbA…: HTTP 200, bars 1000, gaps 0, zero-volume bars 0, 0.30s
+- 15m Fsh341BW…: HTTP 200, bars 1000, gaps 132, zero-volume bars 0, 0.46s
+- 15m CaysL4cj…: HTTP 200, bars 508, gaps 297, zero-volume bars 0, 0.35s
+- 15m B4Wmjc6P…: HTTP 200, bars 1000, gaps 1, zero-volume bars 0, 0.31s
+- 15m 3brXPWpp…: HTTP 200, bars 23, gaps 0, zero-volume bars 0, 0.29s
+- 15m ENYEHSyd…: HTTP 200, bars 1000, gaps 34, zero-volume bars 0, 0.37s
+- 15m DFPjJ4pK…: HTTP 200, bars 34, gaps 0, zero-volume bars 0, 0.23s
+- 1h Q4bbgbn7…: HTTP 200, bars 35, gaps 0, zero-volume bars 0, 0.26s
+- 1h HktfL7iw…: HTTP 200, bars 1000, gaps 0, zero-volume bars 0, 0.66s
+- 1h EP2ib6dY…: HTTP 200, bars 1000, gaps 4, zero-volume bars 0, 0.30s
+- 1h 58iQRQbA…: HTTP 200, bars 1000, gaps 0, zero-volume bars 0, 0.33s
+- 1h Fsh341BW…: HTTP 200, bars 1000, gaps 16, zero-volume bars 0, 0.58s
+- 1h CaysL4cj…: HTTP 200, bars 765, gaps 296, zero-volume bars 0, 0.33s
+- 1h B4Wmjc6P…: HTTP 200, bars 1000, gaps 0, zero-volume bars 0, 0.60s
+- 1h 3brXPWpp…: HTTP 200, bars 6, gaps 0, zero-volume bars 0, 0.25s
+- 1h ENYEHSyd…: HTTP 200, bars 1000, gaps 1, zero-volume bars 0, 0.55s
+- 1h DFPjJ4pK…: HTTP 200, bars 9, gaps 0, zero-volume bars 0, 0.50s
+- before_timestamp (3 days ago): HTTP 200, newest bar ts None
+- credits used: 31
+
+## H3 holders — 2026-12-09 01:41 UTC
+
+- pools/multi: HTTP 200
+- /info vekxMm…: HTTP 200; attribute keys ['address', 'banner_image_url', 'categories', 'coingecko_coin_id', 'decimals', 'description', 'developer_address', 'developer_holding_percentage', 'discord_url', 'farcaster_url', 'freeze_authority', 'gt_category_ids', 'gt_score', 'gt_score_details', 'gt_verified', 'holders', 'image', 'image_url', 'is_honeypot', 'is_nsfw', 'launchpad_details', 'mint_authority', 'name', 'symbol', 'telegram_handle', 'twitter_handle', 'websites', 'zora_url']
+- /top_holders vekxMm…: HTTP 200; attribute keys ['holders', 'last_updated_at']
+- /holders_chart vekxMm…: HTTP 200; attribute keys ['token_holders_list']
+- /info 7vfCXT…: HTTP 200; attribute keys ['address', 'banner_image_url', 'categories', 'coingecko_coin_id', 'decimals', 'description', 'developer_address', 'developer_holding_percentage', 'discord_url', 'farcaster_url', 'freeze_authority', 'gt_category_ids', 'gt_score', 'gt_score_details', 'gt_verified', 'holders', 'image', 'image_url', 'is_honeypot', 'is_nsfw', 'mint_authority', 'name', 'symbol', 'telegram_handle', 'twitter_handle', 'websites', 'zora_url']
+- /top_holders 7vfCXT…: HTTP 200; attribute keys ['holders', 'last_updated_at']
+- /holders_chart 7vfCXT…: HTTP 200; attribute keys ['token_holders_list']
+- /info EKpQGS…: HTTP 200; attribute keys ['address', 'banner_image_url', 'categories', 'coingecko_coin_id', 'decimals', 'description', 'developer_address', 'developer_holding_percentage', 'discord_url', 'farcaster_url', 'freeze_authority', 'gt_category_ids', 'gt_score', 'gt_score_details', 'gt_verified', 'holders', 'image', 'image_url', 'is_honeypot', 'is_nsfw', 'mint_authority', 'name', 'symbol', 'telegram_handle', 'twitter_handle', 'websites', 'zora_url']
+- /top_holders EKpQGS…: HTTP 200; attribute keys ['holders', 'last_updated_at']
+- /holders_chart EKpQGS…: HTTP 200; attribute keys ['token_holders_list']
+- credits used: 10
+- DECISION: available_extras for default_registry = <fill in: holders_count / top10_holders_pct / gt_score>
+
+---
+
+## Decisions after H1–H3 (2026-12-09, recorded by the core lane)
+
+**H1 — megafilter: CONFIRMED with constraints.**
+- Page size is fixed at **20 pools** (no per-page parameter). Default sort is `h6_trending`; the trending universe includes pools with ~$0 liquidity.
+- `buys/sells/buyers/sellers` exist for m5/m15/m30/h1/h6/h24 (100%). `market_cap_usd` is null for 28% of pools (unverified tokens) → stays `unknown`, never FDV.
+- Megafilter attributes carry no holder/GT-score fields (`extra` is empty); relationships (base/quote token, dex) are present without `include`.
+- **Decision:** universe params `networks=solana&sort=h24_volume_usd_desc&reserve_in_usd_min=10000`; `UNIVERSE_SIZE=300` (15 pages) refreshed every **600 s** → ~2,160 credits/day per product, leaving ~6,800/day for OHLCV, token info and interactive search under `DAILY_CREDIT_BUDGET=9000`.
+- Megafilter also supports server-side `holder_count_min/max`, `top_10_holders_percentage_min/max`, `pool_created_hour_min/max`, `buys_min/max`+duration — candidates for push-down later (P1, not MVP).
+
+**H2 — OHLCV: CONFIRMED.**
+- Up to 1000 bars per call for 5m/15m/1h; ~0.3 s per call.
+- Bars without trades are **absent** (gaps), not zero-volume. Young pools return few bars (6–100).
+- **Decision:** providers return OHLCV **regularized** to a continuous grid: a missing bar = previous close for O/H/L/C, volume 0 (`sol_core.data.regularize`). Pattern/series metrics treat < 0.8·window real bars as `insufficient_history`.
+- `before_timestamp` test was inconclusive (the probed pool was younger than 3 days) → re-test on an old pool before L2 relies on it; L2 uses `limit=1000` without it.
+
+**H3 — holders: CONFIRMED (per-token cost).**
+- `/onchain/networks/solana/tokens/{mint}/info` (Analyst) returns `holders`, `gt_score`, `is_honeypot`, mint/freeze authority; `/top_holders` and `/holders_chart` also work.
+- **Decision:** new cost class `token_info` (1 credit per token, cached 1 h): `holders_count`, `top10_holders_pct`, `gt_score` become available and are evaluated after `hard_snapshot`, only for candidates. Contract change logged in `docs/contracts-changelog.md`.
+
+**H4 — WebSocket:** not tested; default stays — SolanaSerf polls the shared snapshot.
