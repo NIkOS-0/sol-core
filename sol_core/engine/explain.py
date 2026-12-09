@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 from sol_core.engine.results import ConditionResult
 
 OP_SYMBOL = {"gt": ">", "gte": "≥", "lt": "<", "lte": "≤"}
@@ -24,3 +26,60 @@ def exclusion_reason(conds: list[ConditionResult]) -> str:
         if c.required and c.status == "unknown":
             return f"{c.metric} unknown" + (f" ({c.note})" if c.note else "")
     return "excluded"
+
+
+def format_value(v: float | None, unit: str) -> str:
+    if v is None:
+        return "n/a"
+    if unit == "usd":
+        a = abs(v)
+        sign = "-" if v < 0 else ""
+        if a >= 1e9:
+            return f"{sign}${a / 1e9:.2f}B"
+        if a >= 1e6:
+            return f"{sign}${a / 1e6:.2f}M"
+        if a >= 1e3:
+            return f"{sign}${a / 1e3:.1f}K"
+        if a >= 1:
+            s = f"{a:,.2f}"
+            return f"{sign}${s[:-3] if s.endswith('.00') else s}"
+        if a == 0:
+            return "$0"
+        digits = min(12, -math.floor(math.log10(a)) + 2)
+        return f"{sign}${a:.{digits}f}".rstrip("0").rstrip(".")
+    if unit == "pct":
+        return f"{v:.1f}%"
+    if unit == "ratio":
+        return f"{v:.2f}×"
+    if unit == "count":
+        return f"{int(round(v)):,}"
+    if unit == "hours":
+        return f"{v:.1f}h"
+    return f"{v:.1f}"
+
+
+def explain_condition(r: ConditionResult) -> str:
+    if r.status == "unknown":
+        return f"{r.metric} = n/a (unknown)"
+    mark = "✓" if r.status == "pass" else "✗"
+    actual = format_value(r.actual, r.unit)
+    if r.op == "between":
+        return f"{r.metric} = {actual} in [{format_value(r.value, r.unit)}, {format_value(r.value2, r.unit)}] {mark}"
+    if r.op in OP_SYMBOL:
+        return f"{r.metric} = {actual} {OP_SYMBOL[r.op]} {format_value(r.value, r.unit)} {mark}"
+    target = "" if r.value is None else f" {format_value(r.value, r.unit)}"
+    return f"{r.metric} {r.op.replace('_', ' ')}{target} (now {actual}) {mark}"
+
+
+def explain_match(m, pattern_names: list[str] | None = None, min_similarity: list[float] | None = None) -> list[str]:
+    hard = [explain_condition(c) for c in m.conditions if c.required]
+    soft = [explain_condition(c) + " (soft)" for c in m.conditions if not c.required]
+    pats = []
+    for p in m.patterns:
+        name = pattern_names[p.index] if pattern_names and p.index < len(pattern_names) else f"#{p.index}"
+        if p.similarity is None:
+            pats.append(f"pattern {name} {p.timeframe}: n/a ({p.note or 'unknown'})")
+            continue
+        thr = f" ≥ {min_similarity[p.index]:.2f}" if min_similarity and p.index < len(min_similarity) else ""
+        pats.append(f"pattern {name} {p.timeframe}: similarity {p.similarity:.2f}{thr} {'✓' if p.status == 'pass' else '✗'}")
+    return hard + soft + pats
