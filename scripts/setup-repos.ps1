@@ -2,6 +2,7 @@
 # Usage (PowerShell):  powershell -ExecutionPolicy Bypass -File I:\CoinGeckoHack\scripts\setup-repos.ps1
 # Requires: git, and push access to github.com/NIkOS-0 (Git Credential Manager will prompt on first push).
 
+param([string]$ObjectFormat = "sha256")
 $ErrorActionPreference = "Stop"
 
 $repos = @(
@@ -30,13 +31,14 @@ foreach ($r in $repos) {
         $imported = $false
         if (Test-Path ".git") {
             $fmt = (git rev-parse --show-object-format 2>$null)
-            if ($fmt -eq "sha256") {
-                throw "$($r.Path)\.git uses SHA-256, which GitHub does not support. It holds no published history: delete it (Remove-Item -Recurse -Force .git) and run this script again."
+            if ($fmt -ne $ObjectFormat) {
+                throw "$($r.Path)\.git uses $fmt but the GitHub repositories are $ObjectFormat. Nothing is published yet: delete it (Remove-Item -Recurse -Force .git) and run this script again."
             }
         }
         if (-not (Test-Path ".git")) {
-            # GitHub only supports SHA-1 repositories; newer git versions may default to SHA-256.
-            Invoke-Git init -b main --object-format=sha1
+            # The three GitHub repositories were created as SHA-256 (checked with `git ls-remote`, object-format=sha256);
+            # local repos must use the same object format or push fails with "does not support this repository's hash algorithm".
+            Invoke-Git init -b main --object-format=$ObjectFormat
             $bundle = Join-Path $r.Path "sol-core.bundle"
             if (Test-Path $bundle) {
                 # Import the prepared history (commits + tags) without touching the working tree.
