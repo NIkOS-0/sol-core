@@ -42,7 +42,7 @@ def test_time_flex_finds_compressed_figure():
 def test_matched_window_reports_actual_length():
     r = executor({"SHORT": series_ending_with("double_bottom", 48)}).execute(q("double_bottom", time_flex=0.3, min_similarity=0.0))
     p = r.matches[0].patterns[0]
-    assert (p.matched_end_ts - p.matched_start_ts) // 3600 + 1 in (45, 64, 83)
+    assert 45 <= (p.matched_end_ts - p.matched_start_ts) // 3600 + 1 <= 83
 
 
 def test_default_threshold_from_template():

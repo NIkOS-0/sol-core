@@ -23,6 +23,7 @@ if TYPE_CHECKING:
 OHLCV_LIMIT = 300
 MIN_HISTORY_FRACTION = 0.8
 MIN_WINDOW = 16
+SCALES = 7  # window lengths evenly spaced in [1-time_flex, 1+time_flex]·window_bars
 
 
 def _series_of(o: Ohlcv, spec: PatternSpec) -> np.ndarray:
@@ -57,7 +58,7 @@ def resolve_pattern(spec: PatternSpec, library: PatternLibrary, provider: DataPr
 
 def window_lengths(spec: PatternSpec, available: int) -> list[int]:
     wb, f = spec.window_bars, spec.time_flex
-    lengths = sorted({max(MIN_WINDOW, round(wb * k)) for k in (1 - f, 1.0, 1 + f)})
+    lengths = sorted({max(MIN_WINDOW, round(wb * k)) for k in np.linspace(1 - f, 1 + f, SCALES)})
     return [n for n in lengths if n <= available]
 
 

@@ -80,6 +80,15 @@ def _pump_and_dump(x: np.ndarray) -> list[StructureCheck]:
     ]
 
 
+def _leg_quality(x: np.ndarray, m: int) -> float:
+    """Share of bars moving in the leg's direction (down before the bottom, up after it); min of the two legs."""
+    d = np.diff(x)
+    down, up = d[:m], d[m:]
+    if len(down) < 2 or len(up) < 2:
+        return 0.0
+    return float(min(np.mean(down < 0), np.mean(up > 0)))
+
+
 def _v_recovery(x: np.ndarray) -> list[StructureCheck]:
     n, m = len(x), int(np.argmin(x))
     top = float(x[: m + 1].max())
@@ -87,9 +96,10 @@ def _v_recovery(x: np.ndarray) -> list[StructureCheck]:
     return [
         _c("bottom_position_min", m / n, ">=", 0.25),
         _c("bottom_position_max", m / n, "<=", 0.75),
-        _c("drop", 1 - x[m] / top, ">=", 0.1),
-        _c("recovery_of_drop", (x[-1] - x[m]) / (top - x[m]) if top > x[m] else 0.0, ">=", 0.7),
-        _c("sharp_bottom", near, "<=", 0.25),
+        _c("drop", 1 - x[m] / top, ">=", 0.12),
+        _c("recovery_of_drop", (x[-1] - x[m]) / (top - x[m]) if top > x[m] else 0.0, ">=", 0.8),
+        _c("sharp_bottom", near, "<=", 0.2),
+        _c("legs_directional", _leg_quality(x, m), ">=", 0.65),
     ]
 
 
@@ -99,8 +109,11 @@ def _bull_flag(x: np.ndarray) -> list[StructureCheck]:
     pole_base = float(x[: t + 1].min())
     pole = x[t] - pole_base
     flag = x[t:]
+    flag_slope = float(np.polyfit(np.arange(len(flag), dtype=float), flag, 1)[0]) if len(flag) > 2 else 0.0
     return [
         _c("pole_rise", x[t] / pole_base - 1, ">=", 0.15),
+        _c("pole_bars_share", (t - int(np.argmin(x[: t + 1]))) / n, "<=", 0.45),
+        _c("flag_drift", flag_slope / x[t] * n, "<=", 0.02),
         _c("flag_length", (n - t) / n, ">=", 0.25),
         _c("flag_retrace", (x[t] - flag.min()) / pole if pole > 0 else 1.0, "<=", 0.5),
         _c("flag_not_new_high", flag.max() / x[t], "<=", 1.03),
@@ -144,7 +157,13 @@ def _breakout(x: np.ndarray) -> list[StructureCheck]:
 
 def _rounded_top(x: np.ndarray) -> list[StructureCheck]:
     n, p = len(x), int(np.argmax(x))
+    t = np.linspace(-1, 1, n)
+    coef = np.polyfit(t, x, 2)
+    fit = np.polyval(coef, t)
+    ss_tot = float(((x - x.mean()) ** 2).sum())
+    r2 = 1 - float(((x - fit) ** 2).sum()) / ss_tot if ss_tot > 0 else 0.0
     return [
+        _c("dome_fit_r2", r2 if coef[0] < 0 else 0.0, ">=", 0.8),
         _c("peak_position_min", p / n, ">=", 0.3),
         _c("peak_position_max", p / n, "<=", 0.7),
         _c("rise", x[p] / x[0] - 1, ">=", 0.08),
@@ -158,14 +177,14 @@ def _steady_uptrend(x: np.ndarray) -> list[StructureCheck]:
     fit = slope * t + intercept
     ss_res, ss_tot = float(((x - fit) ** 2).sum()), float(((x - x.mean()) ** 2).sum())
     r2 = 1 - ss_res / ss_tot if ss_tot > 0 else 0.0
-    return [_c("total_gain", x[-1] / x[0] - 1, ">=", 0.05), _c("trend_r2", r2, ">=", 0.8)]
+    return [_c("total_gain", x[-1] / x[0] - 1, ">=", 0.1), _c("trend_r2", r2, ">=", 0.93)]
 
 
 def _accumulation(x: np.ndarray) -> list[StructureCheck]:
     head, rest = _seg(x, 0, 0.25), _seg(x, 0.3, 1.0)
     return [
-        _c("prior_decline", 1 - rest.mean() / head.max(), ">=", 0.1),
-        _c("range_tightness", (rest.max() - rest.min()) / rest.mean(), "<=", 0.12),
+        _c("prior_decline", 1 - rest.mean() / head.max(), ">=", 0.15),
+        _c("range_tightness", (rest.max() - rest.min()) / rest.mean(), "<=", 0.10),
     ]
 
 
