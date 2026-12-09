@@ -24,6 +24,21 @@ from sol_core.data.parsers import parse_megafilter_page, timeframe_to_cg  # noqa
 from sol_core.data.scrub import scrub  # noqa: E402
 
 
+def record_token_info(cg: CG, pools: list, n: int, out: Path) -> None:
+    if n <= 0:
+        return
+    (out / "token_info").mkdir(parents=True, exist_ok=True)
+    seen: set[str] = set()
+    for p in sorted(pools, key=lambda p: p.liquidity_usd or 0, reverse=True):
+        if len(seen) >= n or not p.base_token_mint or p.base_token_mint in seen:
+            continue
+        seen.add(p.base_token_mint)
+        status, body, _ = cg.get(f"/onchain/networks/solana/tokens/{p.base_token_mint}/info")
+        if status == 200 and body:
+            (out / "token_info" / f"{p.base_token_mint}.json").write_text(json.dumps(scrub(body, [cg.key])))
+        print(f"token_info {p.symbol}: {status}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", type=int, default=5)
@@ -31,6 +46,8 @@ def main() -> None:
     ap.add_argument("--timeframes", default="15m,1h")
     ap.add_argument("--ohlcv-limit", type=int, default=1000)
     ap.add_argument("--megafilter-params", default="", help="extra query string from spike H1, e.g. 'sort=h24_volume_usd_desc'")
+    ap.add_argument("--token-info", type=int, default=0, help="also record /tokens/{mint}/info for the top N pools by liquidity")
+    ap.add_argument("--only-token-info", action="store_true", help="skip megafilter/OHLCV; read pools from existing universe pages")
     ap.add_argument("--out", default="fixtures/")
     a = ap.parse_args()
 
@@ -41,6 +58,12 @@ def main() -> None:
     now = datetime.now(UTC)
     extra = dict(parse_qsl(a.megafilter_params))
     pools = []
+    if a.only_token_info:
+        for f in sorted((out / "universe").glob("page_*.json")):
+            pools.extend(parse_megafilter_page(json.loads(f.read_text()), now))
+        record_token_info(cg, pools, a.token_info, out)
+        print(f"done, credits used: {cg.calls}")
+        return
     for page in range(1, a.pages + 1):
         status, body, _ = cg.get("/onchain/pools/megafilter", {"networks": "solana", "page": page, **extra})
         if status != 200 or not body or not body.get("data"):
@@ -63,6 +86,7 @@ def main() -> None:
             if status == 200 and body:
                 (out / "ohlcv" / f"{p.pool_address}_{tf}.json").write_text(json.dumps(scrub(body, [cg.key])))
             print(f"ohlcv {p.symbol} {tf}: {status}")
+    record_token_info(cg, pools, a.token_info, out)
     (out / "meta.json").write_text(json.dumps({"recorded_at": now.isoformat(), "calls": cg.calls}))
     print(f"done, credits used: {cg.calls}")
 
