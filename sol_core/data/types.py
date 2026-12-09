@@ -84,3 +84,13 @@ class BudgetStatus:
     rpm_limit: int
     exhausted_background: bool
     exhausted_all: bool
+
+
+@dataclass(frozen=True)
+class TokenInfo:
+    mint: str
+    holders_count: int | None
+    top10_holders_pct: float | None
+    gt_score: float | None
+    is_honeypot: bool | None
+    as_of: datetime

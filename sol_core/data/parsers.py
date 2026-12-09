@@ -8,7 +8,7 @@ from typing import Any
 
 import numpy as np
 
-from sol_core.data.types import WINDOWS, Ohlcv, PoolSnapshot, Timeframe
+from sol_core.data.types import WINDOWS, Ohlcv, PoolSnapshot, Timeframe, TokenInfo
 
 _TF_MAP: dict[str, tuple[str, int]] = {
     "1m": ("minute", 1), "5m": ("minute", 5), "15m": ("minute", 15),
@@ -111,5 +111,27 @@ def parse_ohlcv(payload: dict, pool_address: str, timeframe: Timeframe, as_of: d
         ts=np.array(ts_sorted, dtype=np.int64),
         open=arr[:, 0].copy(), high=arr[:, 1].copy(), low=arr[:, 2].copy(),
         close=arr[:, 3].copy(), volume=arr[:, 4].copy(),
+        as_of=as_of,
+    )
+
+
+def _yes_no(v: Any) -> bool | None:
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, str) and v.lower() in ("yes", "no", "true", "false"):
+        return v.lower() in ("yes", "true")
+    return None
+
+
+def parse_token_info(payload: dict, as_of: datetime) -> TokenInfo:
+    a = (payload.get("data") or {}).get("attributes") or {}
+    holders = a.get("holders") if isinstance(a.get("holders"), dict) else {}
+    dist = holders.get("distribution_percentage") if isinstance(holders.get("distribution_percentage"), dict) else {}
+    return TokenInfo(
+        mint=a.get("address") or _strip_network((payload.get("data") or {}).get("id")),
+        holders_count=to_int(holders.get("count")),
+        top10_holders_pct=to_float(dist.get("top_10")),
+        gt_score=to_float(a.get("gt_score")),
+        is_honeypot=_yes_no(a.get("is_honeypot")),
         as_of=as_of,
     )

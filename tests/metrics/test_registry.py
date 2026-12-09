@@ -100,3 +100,17 @@ def test_context_memoizes_ohlcv():
     ctx.ohlcv("1h")
     ctx.ohlcv("1h")
     assert ctx.ohlcv_calls == 1 and prov.calls == 1
+
+
+class TokenProvider(CountingProvider):
+    def get_token_info(self, mint, priority="interactive"):
+        self.calls += 1
+        return None
+
+
+def test_context_memoizes_token_info_even_none():
+    pool = make_pool("P1", "M1")
+    prov = TokenProvider()
+    ctx = MetricContext(pool, Universe("solana", NOW, (pool,), "t"), prov)
+    assert ctx.token_info() is None and ctx.token_info() is None
+    assert ctx.token_info_calls == 1 and prov.calls == 1

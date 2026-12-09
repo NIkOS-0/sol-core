@@ -10,7 +10,7 @@ from typing import Literal
 import numpy as np
 
 from sol_core.data.provider import DataProvider, Priority
-from sol_core.data.types import TIMEFRAME_SECONDS, WINDOWS, Ohlcv, PoolSnapshot, Timeframe, Universe
+from sol_core.data.types import TIMEFRAME_SECONDS, WINDOWS, Ohlcv, PoolSnapshot, Timeframe, TokenInfo, Universe
 from sol_core.errors import InvalidParams, UnknownMetric
 
 Unit = Literal["usd", "pct", "ratio", "count", "hours", "index", "score"]
@@ -45,7 +45,10 @@ class MetricContext:
         self.provider = provider
         self.priority: Priority = "interactive"
         self.ohlcv_calls = 0
+        self.token_info_calls = 0
         self._ohlcv: dict[tuple[str, int], Ohlcv | None] = {}
+        self._token_info: TokenInfo | None = None
+        self._token_info_loaded = False
 
     def ohlcv(self, timeframe: Timeframe, limit: int = 300) -> Ohlcv | None:
         key = (timeframe, limit)
@@ -56,13 +59,20 @@ class MetricContext:
             )
         return self._ohlcv[key]
 
+    def token_info(self) -> TokenInfo | None:
+        if not self._token_info_loaded:
+            self.token_info_calls += 1
+            self._token_info = self.provider.get_token_info(self.snapshot.base_token_mint, priority=self.priority)
+            self._token_info_loaded = True
+        return self._token_info
+
 
 @dataclass(frozen=True)
 class MetricDef:
     id: str
     label: str
     unit: Unit
-    cost: Literal["free", "ohlcv"]
+    cost: Literal["free", "token_info", "ohlcv"]
     source: Literal["coingecko", "computed"]
     params: tuple[ParamSpec, ...]
     description: str
