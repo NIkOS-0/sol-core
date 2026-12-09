@@ -130,3 +130,29 @@ Hypotheses are defined in `docs/superpowers/specs/2026-12-09-solanascope-design.
   (double bottom, cup & handle, pump & dump, flags). DTW with band 0.1 at threshold 0.8 is too permissive for them.
   Follow-up work is tracked as "H6b" (structural validators + calibrated thresholds + synthetic recall test).
 - Release `sol-core v0.1.0`.
+
+## H6b — shape precision (C6), 2026-12-09
+
+Changes: structural validators for all 10 templates (rule checks with numbers, shown in explanations); multi-scale
+end-anchored matching (7 window lengths in ±`time_flex`=30%); per-template thresholds calibrated on the random-walk null
+(DTW p95 reaches 0.70–0.87, so the old flat 0.8 sat inside the noise; `steady_uptrend` → 0.87, others 0.8 + structure).
+
+Synthetic acceptance run (`python -m sol_core.patterns.eval_synthetic --pooled`, 3 seeds × 60 planted / 400 random walks;
+planted = noise 0.4%/bar, time-warp ±20%, 48–80 bars):
+
+| Template | Recall | FPR on random walks |
+|---|---|---|
+| double_bottom | 0.99 | 0.020 |
+| cup_and_handle | 0.99 | 0.034 |
+| bull_flag | 0.99 | 0.023 |
+| accumulation_range | 0.83 | 0.018 |
+| breakout_after_consolidation | 1.00 | 0.020 |
+| v_recovery | 1.00 | 0.037 |
+| pump_and_dump | 1.00 | 0.017 |
+| steady_uptrend | 1.00 | 0.033 |
+| rounded_top | 1.00 | 0.042 |
+| volume_spike | 1.00 | 0.000 |
+
+On the recorded fixtures the engine now accepts only a handful of windows per template (≈0.1–2% of windows).
+**Pending human check:** precision by eye on `tools/pattern_review.html` (every accepted window with its structural numbers).
+First visual pass by the core lane: double-bottom hits are mostly plausible W/U shapes; cup-and-handle hits are weak.
