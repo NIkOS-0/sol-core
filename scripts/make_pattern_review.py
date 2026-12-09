@@ -76,9 +76,10 @@ body{background:#0B0B12;color:#E5E7EB;font:13px/1.4 Inter,system-ui,sans-serif;p
 .muted{color:#9CA3AF}.checks{font-family:ui-monospace,monospace;font-size:11px;color:#9CA3AF}.btn{background:#23233a;color:#E5E7EB;border:0;border-radius:6px;padding:4px 10px;cursor:pointer;margin-right:6px}
 .card.yes{outline:2px solid #2DD4BF}.card.no{outline:2px solid #F43F5E}</style></head><body>
 <h1 style="font-size:18px">Figures the engine accepts in your recorded data</h1>
-<div class="muted">Grey = context before the window, teal = matched window. Mark each: is this really the figure? <span id="score"></span></div>
+<div class="muted">Grey = context before the window, teal = matched window. Mark each: is this really the figure? <span id="score"></span>
+<button class="btn" onclick="exportJson()">Export review JSON</button><span id="msg" class="muted"></span></div>
 <div id="root"></div><script>
-const D = __DATA__; const marks = {};
+const D = __DATA__; const marks = {}; try { Object.assign(marks, JSON.parse(localStorage.getItem('patternReview') || '{}')); } catch (e) {}
 function poly(vals, w, h, from) { const mn = Math.min(...vals), mx = Math.max(...vals), r = (mx - mn) || 1;
   const pts = vals.map((v, i) => [6 + i * (w - 12) / (vals.length - 1), h - 6 - (v - mn) / r * (h - 12)]);
   const s = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
@@ -94,7 +95,11 @@ function render() { const root = document.getElementById('root'); root.innerHTML
       <div class="checks">${d.checks.map(c => `${c.name}=${c.value} (${c.threshold})`).join(' · ')}</div>
       <div style="margin-top:6px"><button class="btn" onclick="mark(${i},1)">Real figure</button><button class="btn" onclick="mark(${i},0)">Not really</button></div></div>`); } }
   const v = Object.values(marks); document.getElementById('score').textContent = v.length ? `Precision so far: ${v.filter(x => x).length}/${v.length}` : ''; }
-function mark(i, v) { marks[i] = v; render(); }
+function mark(i, v) { marks[i] = v; try { localStorage.setItem('patternReview', JSON.stringify(marks)); } catch (e) {} render(); }
+function exportJson() { const rows = D.map((d, i) => i in marks ? {template: d.template, pool: d.pool, end_ts: d.end_ts, bars: d.bars,
+    similarity: d.similarity, real: marks[i] === 1} : null).filter(Boolean);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(rows, null, 1)], {type: 'application/json'}));
+  a.download = 'pattern_review.json'; a.click(); document.getElementById('msg').textContent = ' saved pattern_review.json → fixtures/labels/'; }
 render();
 </script></body></html>"""
 

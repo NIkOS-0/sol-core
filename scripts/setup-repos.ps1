@@ -28,8 +28,15 @@ foreach ($r in $repos) {
     Push-Location $r.Path
     try {
         $imported = $false
+        if (Test-Path ".git") {
+            $fmt = (git rev-parse --show-object-format 2>$null)
+            if ($fmt -eq "sha256") {
+                throw "$($r.Path)\.git uses SHA-256, which GitHub does not support. It holds no published history: delete it (Remove-Item -Recurse -Force .git) and run this script again."
+            }
+        }
         if (-not (Test-Path ".git")) {
-            Invoke-Git init -b main
+            # GitHub only supports SHA-1 repositories; newer git versions may default to SHA-256.
+            Invoke-Git init -b main --object-format=sha1
             $bundle = Join-Path $r.Path "sol-core.bundle"
             if (Test-Path $bundle) {
                 # Import the prepared history (commits + tags) without touching the working tree.
