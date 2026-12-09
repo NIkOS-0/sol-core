@@ -51,3 +51,29 @@ def test_exclusion_reason_formatted():
     from sol_core.engine.explain import exclusion_reason
     assert exclusion_reason([cr(metric="market_cap_usd", actual=13212600.0, value=2000000.0, op="lte", status="fail")]) == \
         "market_cap_usd = $13.21M fails ≤ $2.00M"
+
+
+def _pr(structure_ok, checks):
+    from sol_core.engine.results import StructureCheckOut
+    return PatternResult(index=0, similarity=0.9, status="pass" if structure_ok else "fail", required=True, weight=1.0,
+                         algorithm="dtw", timeframe="15m", query_series=[], matched_series=[], matched_start_ts=None,
+                         matched_end_ts=None, structure_ok=structure_ok,
+                         structure=[StructureCheckOut(name=n, value=v, threshold=t, ok=o) for n, v, t, o in checks])
+
+
+def _m(pr):
+    return Match(pool_address="P", base_token_mint="M", symbol="S", name="S", dex="d", status="match", conditions=[],
+                 patterns=[pr], analytics_match=None, pattern_similarity=0.9, final_score=0.9, rank_value=0.9, data_coverage=1.0,
+                 key_metrics={k: None for k in ("price_usd", "market_cap_usd", "fdv_usd", "liquidity_usd", "volume_usd_h24", "buys_h24", "sells_h24")})
+
+
+def test_explain_structure_pass():
+    lines = explain_match(_m(_pr(True, [("bottoms_equal", 0.006, "<= 0.04", True), ("neckline_rise", 0.15, ">= 0.05", True)])),
+                          ["double_bottom"], [0.8])
+    assert lines[-1] == "  structure ✓ bottoms_equal 0.006 (<= 0.04), neckline_rise 0.15 (>= 0.05)"
+
+
+def test_explain_structure_fail_lists_failed_only():
+    lines = explain_match(_m(_pr(False, [("bottoms_equal", 0.2, "<= 0.04", False), ("neckline_rise", 0.15, ">= 0.05", True)])),
+                          ["double_bottom"], [0.8])
+    assert lines[-1] == "  structure ✗ bottoms_equal 0.2 (<= 0.04)"

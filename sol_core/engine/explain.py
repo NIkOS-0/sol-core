@@ -77,5 +77,11 @@ def explain_match(m, pattern_names: list[str] | None = None, min_similarity: lis
             pats.append(f"pattern {name} {p.timeframe}: n/a ({p.note or 'unknown'})")
             continue
         thr = f" ≥ {min_similarity[p.index]:.2f}" if min_similarity and p.index < len(min_similarity) else ""
-        pats.append(f"pattern {name} {p.timeframe}: similarity {p.similarity:.2f}{thr} {'✓' if p.status == 'pass' else '✗'}")
+        sim_ok = p.status == "pass" or (p.structure_ok is False and min_similarity is not None
+                                          and p.index < len(min_similarity) and p.similarity >= min_similarity[p.index])
+        pats.append(f"pattern {name} {p.timeframe}: similarity {p.similarity:.2f}{thr} {'✓' if sim_ok else '✗'}")
+        if p.structure_ok is not None:
+            shown = p.structure if p.structure_ok else [c for c in p.structure if not c.ok]
+            detail = ", ".join(f"{c.name} {c.value:g} ({c.threshold})" for c in shown)
+            pats.append(f"  structure {'✓' if p.structure_ok else '✗'} {detail}")
     return hard + soft + pats
