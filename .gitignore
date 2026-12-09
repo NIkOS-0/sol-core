@@ -28,3 +28,6 @@ Thumbs.db
 .idea/
 
 fixtures/_raw/
+
+# --- Agent execution workspace ---
+.superpowers/
