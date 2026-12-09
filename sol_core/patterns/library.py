@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 import numpy as np
@@ -65,6 +65,13 @@ _TEMPLATES = [
                     _shape([(0, 0.1), (0.2, 0.15), (0.4, 0.1), (0.6, 0.14), (0.75, 0.12), (0.8, 1.0), (0.9, 0.75), (1, 0.85)], 1),
                     "volume", "15m", ("statistical", "volume")),
 ]
+
+
+# Per-template default thresholds = max(0.8, 95th percentile of DTW similarity on random walks).
+# Regenerate with scripts/calibrate_patterns.py (seed 11, 500 walks, sigma 0.02, 64 bars).
+CALIBRATED: dict[str, float] = {"steady_uptrend": 0.87}
+
+_TEMPLATES = [replace(t, default_min_similarity=CALIBRATED.get(t.id, 0.8)) for t in _TEMPLATES]
 
 
 class PatternLibrary:
