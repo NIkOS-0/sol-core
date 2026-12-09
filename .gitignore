@@ -31,3 +31,6 @@ fixtures/_raw/
 
 # --- Agent execution workspace ---
 .superpowers/
+
+# --- Local git transfer ---
+*.bundle
