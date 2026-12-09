@@ -1,0 +1,81 @@
+{
+ "query": {
+  "version": "1.0",
+  "network": "solana",
+  "mode": "analytics",
+  "universe_filter": null,
+  "filters": {
+   "kind": "group",
+   "op": "AND",
+   "items": [
+    {
+     "kind": "condition",
+     "metric": "liquidity_usd",
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "params": {},
+     "required": true,
+     "weight": 1.0
+    },
+    {
+     "kind": "condition",
+     "metric": "market_cap_usd",
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "params": {},
+     "required": true,
+     "weight": 1.0
+    },
+    {
+     "kind": "condition",
+     "metric": "relative_volume",
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "required": true,
+     "weight": 1.0
+    },
+    {
+     "kind": "condition",
+     "metric": "buy_sell_count_ratio",
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "params": {
+      "window": "h1"
+     },
+     "required": true,
+     "weight": 1.0
+    }
+   ]
+  },
+  "patterns": [],
+  "ranking": {
+   "by": "relative_volume",
+   "params": {
+    "window": "h1",
+    "baseline": "h24"
+   },
+   "order": "desc"
+  },
+  "missing_data_policy": "include_unknown",
+  "limit": 50,
+  "assumptions": [
+   "'volume spike' interpreted as 1h volume ≥ 1.2× the hourly average of the previous 23h"
+  ]
+ },
+ "assumptions": [
+  "'volume spike' interpreted as 1h volume ≥ 1.2× the hourly average of the previous 23h"
+ ],
+ "unresolved": [
+  "social sentiment"
+ ],
+ "errors": [],
+ "model": "sample"
+}

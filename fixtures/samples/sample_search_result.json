@@ -1,0 +1,1184 @@
+{
+ "query": {
+  "version": "1.0",
+  "network": "solana",
+  "mode": "analytics",
+  "universe_filter": null,
+  "filters": {
+   "kind": "group",
+   "op": "AND",
+   "items": [
+    {
+     "kind": "condition",
+     "metric": "liquidity_usd",
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "params": {},
+     "required": true,
+     "weight": 1.0
+    },
+    {
+     "kind": "condition",
+     "metric": "market_cap_usd",
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "params": {},
+     "required": true,
+     "weight": 1.0
+    },
+    {
+     "kind": "condition",
+     "metric": "relative_volume",
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "required": true,
+     "weight": 1.0
+    },
+    {
+     "kind": "condition",
+     "metric": "buy_sell_count_ratio",
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "params": {
+      "window": "h1"
+     },
+     "required": true,
+     "weight": 1.0
+    }
+   ]
+  },
+  "patterns": [],
+  "ranking": {
+   "by": "relative_volume",
+   "params": {
+    "window": "h1",
+    "baseline": "h24"
+   },
+   "order": "desc"
+  },
+  "missing_data_policy": "include_unknown",
+  "limit": 50,
+  "assumptions": [
+   "'volume spike' interpreted as 1h volume ≥ 1.2× the hourly average of the previous 23h"
+  ]
+ },
+ "matches": [
+  {
+   "pool_address": "EKAwacdxwkvsR3pHBgui6GDskaB9BxjRrYYNy5W3UT47",
+   "base_token_mint": "GEYjEhRHQcvxU1qPoa4TvpE1NACGhQ5oBK4TfMUcpump",
+   "symbol": "AMEP",
+   "name": "AMEP / SOL",
+   "dex": "pumpswap",
+   "status": "match_with_unknowns",
+   "conditions": [
+    {
+     "path": "filters.items[0]",
+     "metric": "liquidity_usd",
+     "params": {},
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "actual": 61166.3616,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[1]",
+     "metric": "market_cap_usd",
+     "params": {},
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "actual": null,
+     "status": "unknown",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[2]",
+     "metric": "relative_volume",
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "actual": 25.99358227015992,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[3]",
+     "metric": "buy_sell_count_ratio",
+     "params": {
+      "window": "h1"
+     },
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "actual": 3.437858130804189,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    }
+   ],
+   "patterns": [],
+   "analytics_match": null,
+   "pattern_similarity": null,
+   "final_score": null,
+   "rank_value": 25.99358227015992,
+   "data_coverage": 0.75,
+   "key_metrics": {
+    "price_usd": 0.0008270354134,
+    "market_cap_usd": null,
+    "fdv_usd": 820993.971282331,
+    "liquidity_usd": 61166.3616,
+    "volume_usd_h24": 911059.218629786,
+    "buys_h24": 24618.0,
+    "sells_h24": 7257.0
+   }
+  },
+  {
+   "pool_address": "ArsSEdX1AWsu2cR51F4RHTcg45MPowLEuoqHmFHpDtwW",
+   "base_token_mint": "6punkA8oEvEFGb3BEbnXnJuUgizPRaymDBmBEWCazK7H",
+   "symbol": "STRN",
+   "name": "STRN / SOL",
+   "dex": "pumpswap",
+   "status": "match_with_unknowns",
+   "conditions": [
+    {
+     "path": "filters.items[0]",
+     "metric": "liquidity_usd",
+     "params": {},
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "actual": 159664.5177,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[1]",
+     "metric": "market_cap_usd",
+     "params": {},
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "actual": null,
+     "status": "unknown",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[2]",
+     "metric": "relative_volume",
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "actual": 4.997843752802778,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[3]",
+     "metric": "buy_sell_count_ratio",
+     "params": {
+      "window": "h1"
+     },
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "actual": 1.1426329555361814,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    }
+   ],
+   "patterns": [],
+   "analytics_match": null,
+   "pattern_similarity": null,
+   "final_score": null,
+   "rank_value": 4.997843752802778,
+   "data_coverage": 0.75,
+   "key_metrics": {
+    "price_usd": 0.0002268629707,
+    "market_cap_usd": null,
+    "fdv_usd": 226862.970677216,
+    "liquidity_usd": 159664.5177,
+    "volume_usd_h24": 26409458.0982192,
+    "buys_h24": 37527.0,
+    "sells_h24": 31507.0
+   }
+  },
+  {
+   "pool_address": "CaysL4cjU1BuB9ECvhQ4yNQBVt7eug3GcZjndcJdf5JU",
+   "base_token_mint": "43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump",
+   "symbol": "LC",
+   "name": "LC / SOL",
+   "dex": "raydium",
+   "status": "match",
+   "conditions": [
+    {
+     "path": "filters.items[0]",
+     "metric": "liquidity_usd",
+     "params": {},
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "actual": 125221.1662,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[1]",
+     "metric": "market_cap_usd",
+     "params": {},
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "actual": 1042040.67820256,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[2]",
+     "metric": "relative_volume",
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "actual": 3.8044057623807293,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[3]",
+     "metric": "buy_sell_count_ratio",
+     "params": {
+      "window": "h1"
+     },
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "actual": 2.704761904761905,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    }
+   ],
+   "patterns": [],
+   "analytics_match": null,
+   "pattern_similarity": null,
+   "final_score": null,
+   "rank_value": 3.8044057623807293,
+   "data_coverage": 1.0,
+   "key_metrics": {
+    "price_usd": 0.001044812353,
+    "market_cap_usd": 1042040.67820256,
+    "fdv_usd": 1037043.36489349,
+    "liquidity_usd": 125221.1662,
+    "volume_usd_h24": 160275.777298252,
+    "buys_h24": 4383.0,
+    "sells_h24": 1847.0
+   }
+  },
+  {
+   "pool_address": "ChnkwCm9vQZwNJgaYV4eQM95rn3PFFEa26CCHq8i9o2T",
+   "base_token_mint": "9djms1XRzFfGYBbZAnBKHtFHemJtmat9DDq2N4rZpump",
+   "symbol": "UEI",
+   "name": "UEI / SOL",
+   "dex": "pumpswap",
+   "status": "match_with_unknowns",
+   "conditions": [
+    {
+     "path": "filters.items[0]",
+     "metric": "liquidity_usd",
+     "params": {},
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "actual": 50481.1892,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[1]",
+     "metric": "market_cap_usd",
+     "params": {},
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "actual": null,
+     "status": "unknown",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[2]",
+     "metric": "relative_volume",
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "actual": 3.4663603239340124,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[3]",
+     "metric": "buy_sell_count_ratio",
+     "params": {
+      "window": "h1"
+     },
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "actual": 4.618147448015123,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    }
+   ],
+   "patterns": [],
+   "analytics_match": null,
+   "pattern_similarity": null,
+   "final_score": null,
+   "rank_value": 3.4663603239340124,
+   "data_coverage": 0.75,
+   "key_metrics": {
+    "price_usd": 0.000595066073,
+    "market_cap_usd": null,
+    "fdv_usd": 589781.572056775,
+    "liquidity_usd": 50481.1892,
+    "volume_usd_h24": 490473.152631962,
+    "buys_h24": 9256.0,
+    "sells_h24": 2259.0
+   }
+  },
+  {
+   "pool_address": "6AwiVfbCrPLjSwGeFm4ACRbbHAf1nbXNVTssbk6yChFk",
+   "base_token_mint": "GqnGXHfVyQWvCSEmqzAEMyHe8XdPmYJzNMxCYcqFpump",
+   "symbol": "UBF",
+   "name": "UBF / SOL",
+   "dex": "pumpswap",
+   "status": "match_with_unknowns",
+   "conditions": [
+    {
+     "path": "filters.items[0]",
+     "metric": "liquidity_usd",
+     "params": {},
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "actual": 1266332.8595,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[1]",
+     "metric": "market_cap_usd",
+     "params": {},
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "actual": null,
+     "status": "unknown",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[2]",
+     "metric": "relative_volume",
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "actual": 2.3423707570655234,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[3]",
+     "metric": "buy_sell_count_ratio",
+     "params": {
+      "window": "h1"
+     },
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "actual": 3.0767230169050714,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    }
+   ],
+   "patterns": [],
+   "analytics_match": null,
+   "pattern_similarity": null,
+   "final_score": null,
+   "rank_value": 2.3423707570655234,
+   "data_coverage": 0.75,
+   "key_metrics": {
+    "price_usd": 0.380555143,
+    "market_cap_usd": null,
+    "fdv_usd": 380553693.369339,
+    "liquidity_usd": 1266332.8595,
+    "volume_usd_h24": 416497.844229001,
+    "buys_h24": 29475.0,
+    "sells_h24": 12156.0
+   }
+  },
+  {
+   "pool_address": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+   "base_token_mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+   "symbol": "mihao",
+   "name": "mihao / SOL",
+   "dex": "pumpswap",
+   "status": "match",
+   "conditions": [
+    {
+     "path": "filters.items[0]",
+     "metric": "liquidity_usd",
+     "params": {},
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "actual": 212661.4693,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[1]",
+     "metric": "market_cap_usd",
+     "params": {},
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "actual": 2915514.23404906,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[2]",
+     "metric": "relative_volume",
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "actual": 1.9734019361724195,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[3]",
+     "metric": "buy_sell_count_ratio",
+     "params": {
+      "window": "h1"
+     },
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "actual": 3.0365853658536586,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    }
+   ],
+   "patterns": [],
+   "analytics_match": null,
+   "pattern_similarity": null,
+   "final_score": null,
+   "rank_value": 1.9734019361724195,
+   "data_coverage": 1.0,
+   "key_metrics": {
+    "price_usd": 0.003098995195,
+    "market_cap_usd": 2915514.23404906,
+    "fdv_usd": 2915514.1874102,
+    "liquidity_usd": 212661.4693,
+    "volume_usd_h24": 313840.008069363,
+    "buys_h24": 3620.0,
+    "sells_h24": 1914.0
+   }
+  },
+  {
+   "pool_address": "Q4bbgbn7KZ7jYa5YQ1BGo4UE7LzPF5KyUToJqEihsFq",
+   "base_token_mint": "vekxMm79kni46RD2j7mxKKqMcxSdvVops9xGauHpump",
+   "symbol": "UBF",
+   "name": "UBF / SOL",
+   "dex": "pumpswap",
+   "status": "match_with_unknowns",
+   "conditions": [
+    {
+     "path": "filters.items[0]",
+     "metric": "liquidity_usd",
+     "params": {},
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "actual": 3479701.1926,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[1]",
+     "metric": "market_cap_usd",
+     "params": {},
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "actual": null,
+     "status": "unknown",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[2]",
+     "metric": "relative_volume",
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "actual": 1.952157287056116,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[3]",
+     "metric": "buy_sell_count_ratio",
+     "params": {
+      "window": "h1"
+     },
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "actual": 6.526431718061674,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    }
+   ],
+   "patterns": [],
+   "analytics_match": null,
+   "pattern_similarity": null,
+   "final_score": null,
+   "rank_value": 1.952157287056116,
+   "data_coverage": 0.75,
+   "key_metrics": {
+    "price_usd": 2.8692838549,
+    "market_cap_usd": null,
+    "fdv_usd": 2869279875.2383,
+    "liquidity_usd": 3479701.1926,
+    "volume_usd_h24": 548100.290037802,
+    "buys_h24": 102757.0,
+    "sells_h24": 12161.0
+   }
+  },
+  {
+   "pool_address": "BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1",
+   "base_token_mint": "5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump",
+   "symbol": "AgenC",
+   "name": "AgenC / SOL",
+   "dex": "pumpswap",
+   "status": "match",
+   "conditions": [
+    {
+     "path": "filters.items[0]",
+     "metric": "liquidity_usd",
+     "params": {},
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "actual": 128088.0305,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[1]",
+     "metric": "market_cap_usd",
+     "params": {},
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "actual": 1168171.31977754,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[2]",
+     "metric": "relative_volume",
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "actual": 1.5306304057399986,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[3]",
+     "metric": "buy_sell_count_ratio",
+     "params": {
+      "window": "h1"
+     },
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "actual": 2.5416666666666665,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    }
+   ],
+   "patterns": [],
+   "analytics_match": null,
+   "pattern_similarity": null,
+   "final_score": null,
+   "rank_value": 1.5306304057399986,
+   "data_coverage": 1.0,
+   "key_metrics": {
+    "price_usd": 0.001168277038,
+    "market_cap_usd": 1168171.31977754,
+    "fdv_usd": 1168171.31977754,
+    "liquidity_usd": 128088.0305,
+    "volume_usd_h24": 56693.0781307727,
+    "buys_h24": 945.0,
+    "sells_h24": 389.0
+   }
+  },
+  {
+   "pool_address": "HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
+   "base_token_mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+   "symbol": "CATE",
+   "name": "CATE / SOL",
+   "dex": "pumpswap",
+   "status": "match",
+   "conditions": [
+    {
+     "path": "filters.items[0]",
+     "metric": "liquidity_usd",
+     "params": {},
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "actual": 1264371.5718,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[1]",
+     "metric": "market_cap_usd",
+     "params": {},
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "actual": 18897277.8582923,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[2]",
+     "metric": "relative_volume",
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "actual": 1.3838661060451933,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[3]",
+     "metric": "buy_sell_count_ratio",
+     "params": {
+      "window": "h1"
+     },
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "actual": 3.5945945945945947,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    }
+   ],
+   "patterns": [],
+   "analytics_match": null,
+   "pattern_similarity": null,
+   "final_score": null,
+   "rank_value": 1.3838661060451933,
+   "data_coverage": 1.0,
+   "key_metrics": {
+    "price_usd": 0.01959533269,
+    "market_cap_usd": 18897277.8582923,
+    "fdv_usd": 18892622.4204488,
+    "liquidity_usd": 1264371.5718,
+    "volume_usd_h24": 439915.75487654,
+    "buys_h24": 2717.0,
+    "sells_h24": 1932.0
+   }
+  },
+  {
+   "pool_address": "3qCiZdvg6GeU9jr3f57het9FDVuKej4zv5ZeJhmDmpXL",
+   "base_token_mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+   "symbol": "Pois",
+   "name": "Pois / SOL",
+   "dex": "pumpswap",
+   "status": "match",
+   "conditions": [
+    {
+     "path": "filters.items[0]",
+     "metric": "liquidity_usd",
+     "params": {},
+     "op": "gte",
+     "value": 50000.0,
+     "value2": null,
+     "actual": 111858.5892,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[1]",
+     "metric": "market_cap_usd",
+     "params": {},
+     "op": "lte",
+     "value": 20000000.0,
+     "value2": null,
+     "actual": 1571405.33058282,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "usd",
+     "source": "coingecko",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[2]",
+     "metric": "relative_volume",
+     "params": {
+      "window": "h1",
+      "baseline": "h24"
+     },
+     "op": "gte",
+     "value": 1.2,
+     "value2": null,
+     "actual": 1.2124875725020916,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    },
+    {
+     "path": "filters.items[3]",
+     "metric": "buy_sell_count_ratio",
+     "params": {
+      "window": "h1"
+     },
+     "op": "gte",
+     "value": 1.1,
+     "value2": null,
+     "actual": 1.4021739130434783,
+     "status": "pass",
+     "required": true,
+     "weight": 1.0,
+     "unit": "ratio",
+     "source": "computed",
+     "as_of": "2026-12-09T01:41:32.793338Z",
+     "note": null
+    }
+   ],
+   "patterns": [],
+   "analytics_match": null,
+   "pattern_similarity": null,
+   "final_score": null,
+   "rank_value": 1.2124875725020916,
+   "data_coverage": 1.0,
+   "key_metrics": {
+    "price_usd": 0.001573963707,
+    "market_cap_usd": 1571405.33058282,
+    "fdv_usd": 1571404.43637454,
+    "liquidity_usd": 111858.5892,
+    "volume_usd_h24": 405119.379121387,
+    "buys_h24": 3143.0,
+    "sells_h24": 2932.0
+   }
+  }
+ ],
+ "stages": [
+  {
+   "name": "universe",
+   "count": 100
+  },
+  {
+   "name": "data_available",
+   "count": 100
+  },
+  {
+   "name": "hard_snapshot",
+   "count": 10
+  },
+  {
+   "name": "soft_snapshot_prerank",
+   "count": 10
+  },
+  {
+   "name": "ohlcv_fetch",
+   "count": 10
+  },
+  {
+   "name": "hard_series",
+   "count": 10
+  },
+  {
+   "name": "pattern_prefilter",
+   "count": 10
+  },
+  {
+   "name": "pattern_exact",
+   "count": 10
+  },
+  {
+   "name": "ranked",
+   "count": 10
+  }
+ ],
+ "exclusions_sample": [
+  {
+   "pool_address": "J7SLUMCEDcFBZiXsJs2LzxNMhsW7Na4ywKEVLqyVhqvi",
+   "symbol": "LIANG",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $40.2K fails ≥ $50.0K"
+  },
+  {
+   "pool_address": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+   "symbol": "CLAUDIA",
+   "stage": "hard_snapshot",
+   "reason": "relative_volume = 0.29× fails ≥ 1.20×"
+  },
+  {
+   "pool_address": "FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb",
+   "symbol": "RUMORS",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $36.2K fails ≥ $50.0K"
+  },
+  {
+   "pool_address": "SwXRqtT7AwkwfVJSrHKcXXbeHY8GX9J89Ciqyb2aSp8",
+   "symbol": "BITCAT",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $34.6K fails ≥ $50.0K"
+  },
+  {
+   "pool_address": "FjuBy7jjf9DXj9d3R7cHpvcnoFW2iQxf7F7P3vqx4Jza",
+   "symbol": "SPCX",
+   "stage": "hard_snapshot",
+   "reason": "relative_volume = 0.14× fails ≥ 1.20×"
+  },
+  {
+   "pool_address": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+   "symbol": "QI",
+   "stage": "hard_snapshot",
+   "reason": "buy_sell_count_ratio = 0.47× fails ≥ 1.10×"
+  },
+  {
+   "pool_address": "DFPjJ4pK5WHkMmBPKiovqrbTG1kg4yCc7sonrBnN9D3V",
+   "symbol": "QRL",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $0.000602 fails ≥ $50.0K"
+  },
+  {
+   "pool_address": "9d6fbbtAGjM6eFHo4NpsPrDgnwhZNdetgewHmupZTVjV",
+   "symbol": "QUBIT",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $15.5K fails ≥ $50.0K"
+  },
+  {
+   "pool_address": "Bp7BdMt9en4Tp1CLA4tjGcKmZE7dfebm9Jd1nKdfVivi",
+   "symbol": "401K9",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $16.3K fails ≥ $50.0K"
+  },
+  {
+   "pool_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+   "symbol": "JOB",
+   "stage": "hard_snapshot",
+   "reason": "relative_volume = 0.99× fails ≥ 1.20×"
+  },
+  {
+   "pool_address": "HCJQeigNKtXYAhtaTUnBQVdhePZcJ923xT1yijvhFVad",
+   "symbol": "ALM",
+   "stage": "hard_snapshot",
+   "reason": "relative_volume = 0.48× fails ≥ 1.20×"
+  },
+  {
+   "pool_address": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
+   "symbol": "STONK",
+   "stage": "hard_snapshot",
+   "reason": "market_cap_usd = $42.26M fails ≤ $20.00M"
+  },
+  {
+   "pool_address": "DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc",
+   "symbol": "FUNNY",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $41.4K fails ≥ $50.0K"
+  },
+  {
+   "pool_address": "EqPDoXhYAgtupSPYUXnGxWyiGNKH1ZiFCVqCDJvQjH9k",
+   "symbol": "SATINU",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $30.7K fails ≥ $50.0K"
+  },
+  {
+   "pool_address": "FCiJLAZd28MNbSFTCqkBR1iFWcngutemqePio8wqFE44",
+   "symbol": "FRONTIER",
+   "stage": "hard_snapshot",
+   "reason": "relative_volume = 0.09× fails ≥ 1.20×"
+  },
+  {
+   "pool_address": "GjEKrkpqLEyWAH8spViksbdXsQBJA3tBsihwih4MEbNn",
+   "symbol": "BITCOINER",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $39.9K fails ≥ $50.0K"
+  },
+  {
+   "pool_address": "3AVWFgZ2urZH62b7Lh7nSGjgymrmdb8N9LELvJ6vDmoN",
+   "symbol": "ETCHY",
+   "stage": "hard_snapshot",
+   "reason": "relative_volume = 1.09× fails ≥ 1.20×"
+  },
+  {
+   "pool_address": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+   "symbol": "STONK",
+   "stage": "hard_snapshot",
+   "reason": "market_cap_usd = $41.97M fails ≤ $20.00M"
+  },
+  {
+   "pool_address": "3brXPWppqeXs3LpFmx5YAvZ7qVtocYrHCNythv7XQUBv",
+   "symbol": "FRONTIER",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $6.2K fails ≥ $50.0K"
+  },
+  {
+   "pool_address": "5msqz2PE2hZHCDTkYwgZfTmYFRUJCoW1scBuGbfjYChz",
+   "symbol": "Clownflare",
+   "stage": "hard_snapshot",
+   "reason": "liquidity_usd = $24.3K fails ≥ $50.0K"
+  }
+ ],
+ "not_evaluated_budget": 0,
+ "warnings": [],
+ "as_of": "2026-12-09T02:08:50.909336Z",
+ "universe_as_of": "2026-12-09T01:41:32.793338Z",
+ "data_sources": [
+  "coingecko:megafilter"
+ ],
+ "calls_used": 0,
+ "core_version": "0.1.0.dev0"
+}
