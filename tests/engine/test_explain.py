@@ -45,3 +45,9 @@ def test_explain_match_order():
               key_metrics={k: None for k in ("price_usd", "market_cap_usd", "fdv_usd", "liquidity_usd", "volume_usd_h24", "buys_h24", "sells_h24")})
     lines = explain_match(m, pattern_names=["double_bottom"], min_similarity=[0.8])
     assert lines[0].startswith("liquidity_usd") and "(soft)" in lines[1] and lines[2] == "pattern double_bottom 15m: similarity 0.91 ≥ 0.80 ✓"
+
+
+def test_exclusion_reason_formatted():
+    from sol_core.engine.explain import exclusion_reason
+    assert exclusion_reason([cr(metric="market_cap_usd", actual=13212600.0, value=2000000.0, op="lte", status="fail")]) == \
+        "market_cap_usd = $13.21M fails ≤ $2.00M"

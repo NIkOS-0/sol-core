@@ -9,19 +9,15 @@ from sol_core.engine.results import ConditionResult
 OP_SYMBOL = {"gt": ">", "gte": "≥", "lt": "<", "lte": "≤"}
 
 
-def _plain(v: float | None) -> str:
-    if v is None:
-        return "n/a"
-    return f"{v:.6g}"
-
-
 def exclusion_reason(conds: list[ConditionResult]) -> str:
     for c in conds:
         if c.required and c.status == "fail":
             if c.op == "between":
-                return f"{c.metric} = {_plain(c.actual)} not in [{_plain(c.value)}, {_plain(c.value2)}]"
-            sym = OP_SYMBOL.get(c.op, c.op)
-            return f"{c.metric} = {_plain(c.actual)} fails {sym} {_plain(c.value)}"
+                return (f"{c.metric} = {format_value(c.actual, c.unit)} not in "
+                        f"[{format_value(c.value, c.unit)}, {format_value(c.value2, c.unit)}]")
+            if c.op not in OP_SYMBOL:
+                return explain_condition(c)
+            return f"{c.metric} = {format_value(c.actual, c.unit)} fails {OP_SYMBOL[c.op]} {format_value(c.value, c.unit)}"
     for c in conds:
         if c.required and c.status == "unknown":
             return f"{c.metric} unknown" + (f" ({c.note})" if c.note else "")
