@@ -14,8 +14,8 @@ from sol_core.compiler.compiler import QueryCompiler
 from sol_core.compiler.eval.normalize import normalize
 from sol_core.compiler.llm import llm_from_env
 from sol_core.config import load_dotenv
-from sol_core.errors import LLMUnavailable
 from sol_core.dsl.models import Query
+from sol_core.errors import LLMUnavailable
 from sol_core.metrics.catalog import CONFIRMED_EXTRAS, default_registry
 from sol_core.patterns.library import default_library
 
