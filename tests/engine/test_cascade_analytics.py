@@ -146,3 +146,9 @@ def test_soft_conditions_score_and_do_not_exclude(executor_synth):
     r = executor_synth.execute(q)
     scores = {m.pool_address: m.final_score for m in r.matches}
     assert scores["GOOD"] == 1.0 and scores["LOWLIQ"] == 0.0 and r.matches[0].pool_address != "LOWLIQ"
+
+
+def test_out_of_domain_threshold_warns(executor_synth):
+    q = Query.model_validate({"mode": "analytics", "filters": {"op": "AND", "items": [
+        {"metric": "liquidity_usd", "op": "gt", "value": -5}]}})
+    assert "threshold_out_of_domain:liquidity_usd" in executor_synth.execute(q).warnings

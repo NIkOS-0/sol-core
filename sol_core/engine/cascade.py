@@ -20,6 +20,14 @@ from sol_core.metrics.registry import MetricContext, MetricRegistry
 SCORE_KEYS = ("final_score", "pattern_similarity", "analytics_match")
 
 
+def _leaves(g: ConditionGroup):
+    for it in g.items:
+        if isinstance(it, Condition):
+            yield it
+        else:
+            yield from _leaves(it)
+
+
 @dataclass
 class _Item:
     node: Condition | ConditionGroup
@@ -121,6 +129,16 @@ class SearchExecutor:
             cands.append(_Cand(s, ctx))
         stage("data_available", len(cands))
 
+        for leaf in _leaves(query.filters) if query.filters else []:
+            try:
+                floor = self.registry.get(leaf.metric).min_value
+            except UnknownMetric:
+                continue
+            if floor is not None and leaf.op not in ("increasing", "decreasing") and any(
+                    v is not None and v < floor for v in (leaf.value, leaf.value2)):
+                w = f"threshold_out_of_domain:{leaf.metric}"
+                if w not in warnings:
+                    warnings.append(w)
         items = self._items(query)
         free_hard = [i for i in items if i.cost == "free" and i.required]
         free_soft = [i for i in items if i.cost == "free" and not i.required]

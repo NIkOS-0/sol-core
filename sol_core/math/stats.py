@@ -25,11 +25,15 @@ def percentile_rank(values: np.ndarray, v: float) -> float | None:
 
 
 def max_drawdown_pct(close: np.ndarray) -> float | None:
+    """Depth of the largest fall from a running peak, as a POSITIVE percent (25.0 = price fell 25% below its peak).
+
+    Positive so that "max drawdown < 25%" maps to `lt 25` the way people and the LLM phrase it.
+    """
     c = np.asarray(close, dtype=np.float64)
     c = c[~np.isnan(c)]
     if len(c) == 0 or (c <= 0).any():
         return None
-    return float(((c / np.maximum.accumulate(c)) - 1.0).min() * 100.0)
+    return float(max(0.0, (1.0 - c / np.maximum.accumulate(c)).max() * 100.0))
 
 
 def volatility_pct(close: np.ndarray, lookback: int) -> float | None:

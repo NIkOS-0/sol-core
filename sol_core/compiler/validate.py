@@ -38,6 +38,10 @@ def semantic_errors(query: Query, registry: MetricRegistry, library: PatternLibr
             registry.validate_params(c.metric, metric_p)
         except InvalidParams as e:
             errors.append(f"invalid params for '{c.metric}': {e}")
+        if d.min_value is not None and c.op not in ("increasing", "decreasing"):
+            for v in (c.value, c.value2):
+                if v is not None and v < d.min_value:
+                    errors.append(f"'{c.metric}' is always ≥ {d.min_value:g} ({d.description[:80]}); threshold {v:g} is outside its range")
         if c.op in SERIES_OPS and d.series is None:
             errors.append(f"operator '{c.op}' requires a series metric; '{c.metric}' is a snapshot value")
     if any(c.metric == "fdv_usd" for c in leaves) and not _FDV_WORDS.search(source_text):

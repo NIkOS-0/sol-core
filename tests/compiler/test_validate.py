@@ -70,3 +70,12 @@ def test_bad_library_id(reg, lib):
 def test_bad_ranking(reg, lib):
     q = Query.model_validate({"mode": "pattern", "patterns": [{"source": "library", "library_id": "double_bottom"}], "ranking": {"by": "moon"}})
     assert any("ranking" in e for e in semantic_errors(q, reg, lib, "x"))
+
+
+def test_negative_threshold_on_nonnegative_metric_is_error(reg, lib):
+    q = q_op("max_drawdown_pct", "gt", -25, {"tf": "15m"})
+    assert any("max_drawdown_pct" in e and "≥ 0" in e for e in semantic_errors(q, reg, lib, "drawdown under 25%"))
+
+
+def test_negative_threshold_ok_for_signed_metric(reg, lib):
+    assert semantic_errors(q_op("price_change_pct", "lt", -10, {"window": "h24"}), reg, lib, "fell 10%") == []

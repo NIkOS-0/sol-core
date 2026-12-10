@@ -124,3 +124,19 @@ def test_ranking_by_ohlcv_metric_respects_cap():
                               "ranking": {"by": "rsi", "params": {"tf": "1h"}}})
     r = SearchExecutor(default_registry(), prov, ohlcv_fetch_cap=4).execute(q)
     assert prov.n <= 4 and len(r.matches) == 4 and r.not_evaluated_budget == 6
+
+
+def test_max_drawdown_is_positive_depth_and_filters_correctly(reg):
+    # Bug report 2026-12-10: SANTA had actual=-77.75 and passed "max_drawdown_pct lt 25".
+    closes = [100.0] * 20 + list(np.linspace(100, 22.25, 40)) + [30.0] * 36
+    ctx = ctx_series(closes)
+    c = Condition(metric="max_drawdown_pct", op="lt", value=25, params={"tf": "15m", "lookback": 96})
+    r = evaluate_condition(c, ctx, reg, "f")
+    assert r.actual == pytest.approx(77.75) and r.status == "fail"
+    c2 = Condition(metric="max_drawdown_pct", op="gt", value=50, params={"tf": "15m", "lookback": 96})
+    assert evaluate_condition(c2, ctx_series(closes), reg, "f").status == "pass"
+
+
+def test_max_drawdown_flat_series_is_zero(reg):
+    r = reg.get("max_drawdown_pct").compute(ctx_series([5.0] * 100), reg.validate_params("max_drawdown_pct", {"tf": "15m"}))
+    assert r.value == 0.0

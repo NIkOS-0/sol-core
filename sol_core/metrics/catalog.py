@@ -15,6 +15,9 @@ from sol_core.metrics.registry import MetricContext, MetricDef, MetricRegistry, 
 HOURS = {"m5": 1 / 12, "h1": 1.0, "h6": 6.0, "h24": 24.0}
 WINDOW_PARAM = ParamSpec("window", "window", "h24", choices=WINDOWS)
 CONFIRMED_EXTRAS: tuple[str, ...] = ("holders_count", "top10_holders_pct", "gt_score")  # spike H3
+NONNEGATIVE_UNITS = {"usd", "count", "hours", "ratio", "score"}
+NONNEGATIVE_METRICS = {"max_drawdown_pct", "volatility_pct", "atr_pct", "bb_width", "top10_holders_pct",
+                       "percentile_rank", "rsi"}
 EXTRA_UNAVAILABLE = "not available on current CoinGecko plan (spike H1/H3)"
 _PCT_CACHE: dict[tuple, np.ndarray] = {}
 
@@ -92,9 +95,11 @@ def default_registry(available_extras: Collection[str] = ()) -> MetricRegistry:
 
     def add(id, label, unit, compute, params=(), source="coingecko", cost="free", desc="", validate=None, available=True,
             series=None):
+        floor = 0.0 if unit in NONNEGATIVE_UNITS or id in NONNEGATIVE_METRICS else None
         reg.register(MetricDef(id=id, label=label, unit=unit, cost=cost, source=source, params=tuple(params),
                                description=desc or label, compute=compute, series=series, validate=validate,
-                               available=available, unavailable_reason=None if available else EXTRA_UNAVAILABLE))
+                               available=available, unavailable_reason=None if available else EXTRA_UNAVAILABLE,
+                               min_value=floor))
 
     add("price_usd", "Price", "usd", _scalar("price_usd", "usd"))
     add("market_cap_usd", "Market cap", "usd", _scalar("market_cap_usd", "usd"),
@@ -204,7 +209,9 @@ def _register_series(add: Callable) -> None:
     add("zscore_volume", "Volume z-score", "index", _scalar_ohlcv(lambda o, p: zscore_last(o.volume, p["lookback"]), "index"),
         [TF_PARAM, _lookback(48)], source="computed", cost="ohlcv")
     add("max_drawdown_pct", "Max drawdown", "pct", _scalar_ohlcv(lambda o, p: max_drawdown_pct(o.close[-p["lookback"]:]), "pct"),
-        [TF_PARAM, _lookback(96)], source="computed", cost="ohlcv")
+        [TF_PARAM, _lookback(96)], source="computed", cost="ohlcv",
+        desc="Depth of the largest fall from a running peak over the last `lookback` bars, as a POSITIVE percent "
+             "(25 = fell 25% below the peak; 0 = no drawdown). 'Max drawdown under 25%' -> lt 25.")
     add("volatility_pct", "Volatility (std of log returns)", "pct",
         _scalar_ohlcv(lambda o, p: volatility_pct(o.close, p["lookback"]), "pct"), [TF_PARAM, _lookback(96)], source="computed", cost="ohlcv")
 

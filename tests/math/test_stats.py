@@ -44,7 +44,7 @@ def test_percentile_rank_empty():
 
 
 def test_max_drawdown():
-    assert max_drawdown_pct(np.array([100.0, 120.0, 60.0, 90.0])) == pytest.approx(-50.0)
+    assert max_drawdown_pct(np.array([100.0, 120.0, 60.0, 90.0])) == pytest.approx(50.0)
 
 
 def test_volatility_constant_zero():

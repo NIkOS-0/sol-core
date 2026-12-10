@@ -82,6 +82,7 @@ class MetricDef:
     methodology_version: str = "1"
     available: bool = True
     unavailable_reason: str | None = None
+    min_value: float | None = None  # lowest value the metric can take (e.g. 0 for depths, counts, USD)
 
 
 def _check_param(spec: ParamSpec, value: object) -> object:
@@ -161,6 +162,7 @@ class MetricRegistry:
                 "available": d.available,
                 "unavailable_reason": d.unavailable_reason,
                 "supports_series": d.series is not None,
+                "min_value": d.min_value,
             }
             for d in self._defs.values()
         ]
