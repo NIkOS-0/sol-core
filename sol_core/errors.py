@@ -32,3 +32,11 @@ class InvalidParams(ScopeError):
 
 class LLMUnavailable(ScopeError):
     """The LLM provider is unreachable or failed."""
+
+
+class InvalidQuery(ScopeError):
+    """The query is well-formed JSON but refers to unknown metrics, parameters or patterns."""
+
+    def __init__(self, errors: list[str]):
+        self.errors = list(errors)
+        super().__init__("; ".join(self.errors))

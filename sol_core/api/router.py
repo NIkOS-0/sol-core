@@ -17,7 +17,7 @@ from sol_core.api.schemas import (
 )
 from sol_core.data.types import Timeframe
 from sol_core.engine.results import SearchResult
-from sol_core.errors import BudgetExhausted, LLMUnavailable, UniverseNotReady
+from sol_core.errors import BudgetExhausted, InvalidQuery, LLMUnavailable, UniverseNotReady
 
 
 def build_core_router(deps: CoreDeps) -> APIRouter:
@@ -36,6 +36,8 @@ def build_core_router(deps: CoreDeps) -> APIRouter:
     def execute(req: ExecuteRequest) -> SearchResult:
         try:
             return deps.executor.execute(req.query)
+        except InvalidQuery as e:
+            raise HTTPException(422, {"error": "invalid_query", "errors": e.errors}) from None
         except UniverseNotReady:
             raise HTTPException(503, "universe_not_ready") from None
 

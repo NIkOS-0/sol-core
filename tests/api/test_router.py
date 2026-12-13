@@ -98,3 +98,16 @@ def test_pool_404(client):
 def test_patterns_expose_status(client):
     pats = {p["id"]: p for p in client.get("/api/v1/patterns").json()}
     assert pats["double_bottom"]["status"] == "beta" and pats["volume_spike"]["review"] == "7/8"
+
+
+def test_execute_semantic_errors_422(client):
+    q = {"mode": "analytics", "filters": {"op": "AND", "items": [{"metric": "bogus", "op": "gt", "value": 1}]}}
+    r = client.post("/api/v1/search/execute", json={"query": q})
+    assert r.status_code == 422
+    assert r.json()["detail"] == {"error": "invalid_query", "errors": ["unknown metric 'bogus'"]}
+
+
+def test_execute_unknown_pattern_422_not_500(client):
+    q = {"mode": "pattern", "patterns": [{"source": "library", "library_id": "nope"}]}
+    r = client.post("/api/v1/search/execute", json={"query": q})
+    assert r.status_code == 422 and r.json()["detail"]["errors"] == ["unknown pattern 'nope' (patterns[0])"]

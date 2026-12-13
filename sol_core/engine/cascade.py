@@ -14,7 +14,8 @@ from sol_core.engine.evaluate import COST_ORDER, combine, evaluate_condition, ev
 from sol_core.engine.explain import exclusion_reason
 from sol_core.engine.ranking import analytics_match, data_coverage, final_score, soft_weight, sort_matches
 from sol_core.engine.results import ConditionResult, Exclusion, Match, PatternResult, SearchResult, StageCount, Status
-from sol_core.errors import BudgetExhausted, InvalidParams, UnknownMetric
+from sol_core.engine.validate import query_errors
+from sol_core.errors import BudgetExhausted, InvalidParams, InvalidQuery, UnknownMetric
 from sol_core.metrics.registry import MetricContext, MetricRegistry
 
 SCORE_KEYS = ("final_score", "pattern_similarity", "analytics_match")
@@ -105,6 +106,9 @@ class SearchExecutor:
 
     # ---- main
     def execute(self, query: Query) -> SearchResult:
+        errors = query_errors(query, self.registry, self.patterns)
+        if errors:
+            raise InvalidQuery(errors)
         started = datetime.now(UTC)
         universe = self.provider.get_universe()
         uf = query.universe_filter
