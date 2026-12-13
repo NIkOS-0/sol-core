@@ -82,9 +82,11 @@ def build_core_router(deps: CoreDeps) -> APIRouter:
             as_of, size = u.as_of, len(u.pools)
         except UniverseNotReady:
             as_of, size = None, 0
-        degraded = (as_of is None or getattr(deps.provider, "last_refresh_error", None) is not None
+        age = (deps.executor.clock() - as_of).total_seconds() if as_of is not None else None
+        stale = age is not None and deps.executor.stale_after_s is not None and age > deps.executor.stale_after_s
+        degraded = (as_of is None or stale or getattr(deps.provider, "last_refresh_error", None) is not None
                     or budget.exhausted_background)
-        return HealthResponse(status="degraded" if degraded else "ok", universe_as_of=as_of, universe_size=size,
-                              budget=dataclasses.asdict(budget))
+        return HealthResponse(status="degraded" if degraded else "ok", universe_as_of=as_of, universe_age_s=age,
+                              universe_size=size, budget=dataclasses.asdict(budget))
 
     return r

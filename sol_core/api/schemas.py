@@ -29,6 +29,7 @@ class ExecuteRequest(BaseModel):
 class HealthResponse(BaseModel):
     status: Literal["ok", "degraded"]
     universe_as_of: datetime | None
+    universe_age_s: float | None = None
     universe_size: int
     budget: dict
 

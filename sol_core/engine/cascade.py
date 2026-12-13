@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Literal
@@ -55,9 +56,12 @@ class SearchExecutor:
         ohlcv_fetch_cap: int = 40,
         priority: Literal["interactive", "background"] = "interactive",
         prefilter: bool = True,
+        stale_after_s: float | None = None,
+        clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     ):
         self.registry, self.provider, self.patterns = registry, provider, patterns
         self.ohlcv_fetch_cap, self.priority, self.prefilter = ohlcv_fetch_cap, priority, prefilter
+        self.stale_after_s, self.clock = stale_after_s, clock
 
     # ---- helpers
     def _items(self, q: Query) -> list[_Item]:
@@ -109,7 +113,7 @@ class SearchExecutor:
         errors = query_errors(query, self.registry, self.patterns)
         if errors:
             raise InvalidQuery(errors)
-        started = datetime.now(UTC)
+        started = self.clock()
         universe = self.provider.get_universe()
         uf = query.universe_filter
         pools = universe.filter(uf.mints, uf.pool_addresses).pools if uf else universe.pools
@@ -117,6 +121,9 @@ class SearchExecutor:
         excl: list[Exclusion] = []
         warnings: list[str] = []
         not_eval = 0
+        age_s = (started - universe.as_of).total_seconds()
+        if self.stale_after_s is not None and age_s > self.stale_after_s:
+            warnings.append(f"universe_stale:{int(age_s // 60)}m")
 
         def stage(name: str, n: int) -> None:
             stages.append(StageCount(name=name, count=n))

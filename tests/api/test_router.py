@@ -18,7 +18,7 @@ FIX = Path(__file__).resolve().parents[2] / "fixtures"
 
 def make_client(provider=None, llm=None) -> TestClient:
     app = FastAPI()
-    app.include_router(build_core_router(build_core_deps(provider or FixtureProvider(FIX), llm)), prefix="/api/v1")
+    app.include_router(build_core_router(build_core_deps(provider or FixtureProvider(FIX), llm, stale_after_s=None)), prefix="/api/v1")
     return TestClient(app)
 
 
@@ -111,3 +111,10 @@ def test_execute_unknown_pattern_422_not_500(client):
     q = {"mode": "pattern", "patterns": [{"source": "library", "library_id": "nope"}]}
     r = client.post("/api/v1/search/execute", json={"query": q})
     assert r.status_code == 422 and r.json()["detail"]["errors"] == ["unknown pattern 'nope' (patterns[0])"]
+
+
+def test_health_reports_universe_age_and_degrades_when_stale():
+    app = FastAPI()
+    app.include_router(build_core_router(build_core_deps(FixtureProvider(FIX), None, stale_after_s=1800)), prefix="/api/v1")
+    body = TestClient(app).get("/api/v1/health").json()
+    assert body["universe_age_s"] > 1800 and body["status"] == "degraded"
