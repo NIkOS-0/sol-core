@@ -44,7 +44,16 @@ def test_random_walks_rarely_pass(tid):
 
 @pytest.mark.parametrize("tid,other", [("double_bottom", "v_recovery"), ("double_bottom", "pump_and_dump"),
                                        ("pump_and_dump", "steady_uptrend"), ("cup_and_handle", "v_recovery"),
-                                       ("bull_flag", "steady_uptrend"), ("v_recovery", "double_bottom")])
+                                       ("bull_flag", "steady_uptrend"), ("v_recovery", "double_bottom"),
+                                       ("double_top", "double_bottom"), ("double_bottom", "double_top"),
+                                       ("triple_bottom", "double_bottom"), ("triple_top", "triple_bottom"),
+                                       ("inverse_head_and_shoulders", "triple_bottom"), ("head_and_shoulders", "inverse_head_and_shoulders"),
+                                       ("head_and_shoulders", "triple_top"), ("bull_rectangle", "bear_rectangle"),
+                                       ("bull_rectangle", "steady_uptrend"), ("bear_flag", "bull_flag"),
+                                       ("bull_pennant", "bull_flag"), ("bull_pennant", "bear_pennant"),
+                                       ("inverted_cup_and_handle", "cup_and_handle"), ("symmetrical_triangle", "accumulation_range"),
+                                       ("rising_wedge", "steady_uptrend"), ("rising_wedge", "falling_wedge"),
+                                       ("falling_wedge", "rising_wedge"), ("symmetrical_triangle", "rising_wedge")])
 def test_other_shapes_rejected(tid, other):
     assert validate_structure(tid, clean(other)).ok is False
 

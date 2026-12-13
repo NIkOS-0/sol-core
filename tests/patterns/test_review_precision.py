@@ -46,5 +46,7 @@ def test_tuning_keeps_most_real_windows():
 
 def test_beta_templates_flagged():
     lib = default_library()
-    assert {t.id for t in lib.list() if t.status == "beta"} == {"double_bottom", "accumulation_range", "bull_flag", "cup_and_handle"}
+    beta = {t.id for t in lib.list() if t.status == "beta"}
+    assert {"double_bottom", "accumulation_range", "bull_flag", "cup_and_handle"} <= beta
+    assert not beta & {"volume_spike", "steady_uptrend", "pump_and_dump", "breakout_after_consolidation", "v_recovery", "rounded_top"}
     assert lib.get("double_bottom").review == "1/5"

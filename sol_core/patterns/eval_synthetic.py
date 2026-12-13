@@ -58,6 +58,7 @@ def evaluate(n_planted: int = 100, n_null: int = 300, seed: int = 1, fixtures: P
             n = int(rng.integers(48, 81))
             head = random_walk(40, rng, 0.004) * (1 if t.default_series == "price" else 1)
             fig = plant(t.points, n, amp, 0.004, 0.2, rng, base=float(head[-1]))
+            fig = fig * (head[-1] / fig[0])  # continue the lead-in without a gap (figures that start at their top)
             hits += accepted(t, np.concatenate([head, fig]))
         fp = sum(accepted(t, random_walk(100, rng, 0.02)) for _ in range(n_null))
         r = {"recall": hits / n_planted, "fpr_random_walk": fp / n_null}

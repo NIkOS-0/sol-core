@@ -22,4 +22,4 @@ def test_sample_has_unknowns_and_exclusions():
 
 def test_compile_and_templates_validate():
     CompileResult.model_validate_json((SAMPLES / "sample_compile_result.json").read_text())
-    assert len([PatternTemplateOut.model_validate(t) for t in json.loads((SAMPLES / "sample_pattern_templates.json").read_text())]) == 10
+    assert len([PatternTemplateOut.model_validate(t) for t in json.loads((SAMPLES / "sample_pattern_templates.json").read_text())]) == 24

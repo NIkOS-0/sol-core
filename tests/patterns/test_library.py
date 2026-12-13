@@ -7,7 +7,11 @@ from sol_core.math.similarity import pattern_similarity
 from sol_core.patterns.library import default_library
 
 IDS = {"double_bottom", "cup_and_handle", "bull_flag", "accumulation_range", "breakout_after_consolidation",
-       "v_recovery", "pump_and_dump", "steady_uptrend", "rounded_top", "volume_spike"}
+       "v_recovery", "pump_and_dump", "steady_uptrend", "rounded_top", "volume_spike",
+       # v0.1.1: classic chart patterns (smart-trade.news list)
+       "double_top", "triple_bottom", "triple_top", "inverse_head_and_shoulders", "head_and_shoulders",
+       "bull_rectangle", "bear_rectangle", "bear_flag", "bull_pennant", "bear_pennant", "inverted_cup_and_handle",
+       "symmetrical_triangle", "rising_wedge", "falling_wedge"}
 
 
 def test_ids_exact():

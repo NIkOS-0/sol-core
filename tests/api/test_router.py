@@ -82,7 +82,7 @@ def test_metrics_catalog(client):
 
 
 def test_patterns(client):
-    assert len(client.get("/api/v1/patterns").json()) == 10
+    assert len(client.get("/api/v1/patterns").json()) == 24
 
 
 def test_pool_detail_with_ohlcv(client):
