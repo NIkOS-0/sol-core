@@ -2,8 +2,8 @@
 
 **Behavioral search engine core for Solana markets.** You describe what a token should be *doing*, either in plain language or as a small JSON query. `sol-core` checks every condition against CoinGecko on-chain data with deterministic math, ranks the matches, and returns the evidence behind each one.
 
-> **v0.1.0**, built during the CoinGecko × Superteam **Long Tail** hackathon (Dec 2026). MIT-licensed engine shared by
-> [SolanaScope](https://github.com/NIkOS-0/SolanaScope) (web, Analytics track) and [SolanaSerf](https://github.com/NIkOS-0/SolanaSerf) (Android, Seeker track).
+> **[v0.1.1](https://github.com/NIkOS-0/sol-core/tree/v0.1.1)**, built during the CoinGecko × Superteam **Long Tail** hackathon (Dec 2026). MIT-licensed engine shared by
+> [SolanaScope](https://github.com/NIkOS-0/SolanaScope) (web, Analytics track) and [Solana Surf](https://github.com/NIkOS-0/SolanaSurf) (Android, Seeker track).
 
 ---
 
